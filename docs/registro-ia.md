@@ -1,0 +1,7 @@
+| N. | Data | Studente | Strumento |  Cosa ho fatto revisionare | Prompt | Osservazioni AI (sintesi)|Cosa ho deciso e modificato io 
+|---|---|---|---|---|---|---|---|
+|1|24/12|Stefanini|Claude|Chiesto di generarmi un corso per imparare le informazioni necessarie per la realizzazione di interfacce con Swing|docs/prompt/01.md|---|---|
+|2| 26/12|Stefanini|Gemini|Chiesto come si usasse config.properties | docs/prompt/02.md | --- |---|
+|3|27/12|Stefanini|Claude|Chiesto se la mia risoluzione ad un dubbio fosse sensata e corretta| docs/prompt/03.md| Risoluzione corretta con però una precisazione di cosa dovrei modificare| Accolto il suggerimento di metterlo anche in copia mentre deciso di metterlo comunque anche in Socio. Modificato i diagrammi UML e il formato dei file.
+|4|28/12|Stefanini|Gemini|Chiesto un chiarimento se l'implementazione di un metodo  potrebbe rompere il DAO|docs/prompt/04.md|Mi ha confermato che posso farlo e consigliato anche di creare un metodo generico invece di molti specifici| Accolto il suggerimento e creato il nuovo metodo.
+|5|28/12|Stefanini|Gemini|Chiesto se il metodo che avevo in mente per la scrittura su file era corretto e come si facesse a copiare un file in un altro|docs/prompt/05.md|Mi ha confermato che l'idea era giusta e mi ha spiegato come fare la copia del file | Ho implementato il metodo scrivi utilizzando il metodo pensato e aggiungendo lo spostamento del file.
