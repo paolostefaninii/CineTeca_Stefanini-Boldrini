@@ -1,4 +1,7 @@
 package dao;
 
-public interface UtenteDAO {
+import model.Utente;
+
+public interface UtenteDAO extends GenericDAO<Utente,String>{
+
 }
