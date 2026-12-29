@@ -121,7 +121,7 @@ public class Prestito {
     public String toString() {
         return "Prestito{" +
                 "codice='" + codice + '\'' +
-                ", copia=" + copia.getCodice() +
+                ", copia=" + copia.getCodiceInventario() +
                 ", socio=" + socio.getTessera() +
                 ", stato=" + stato +
                 ", dataRichiesta=" + dataRichiesta +

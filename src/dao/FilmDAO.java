@@ -11,6 +11,6 @@ public interface FilmDAO extends GenericDAO<Film,String> {
     List<Film> findByTitolo(String titolo);
     List<Film> findByGenere(Genere genere);
     List<Film> findByRegista(Regista regista);
-    List<Film> findByAnno(int anno);
+    List<Film> findByAnno(Integer anno);
     void esportaCatalogoCSV(File file);
 }

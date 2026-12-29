@@ -3,7 +3,7 @@ package util;
 import dao.*;
 
 public class DAOFactory {
-    private static DAOFactory instance;
+    private static DAOFactory instance = new DAOFactory();
     private FilmDAO filmDAO;
     private PrestitoDAO prestitoDAO;
     private CopiaDAO copiaDAO;
@@ -21,7 +21,7 @@ public class DAOFactory {
     }
 
     public static DAOFactory getInstance(){
-        return this.instance;
+        return instance;
     }
 
     public FilmDAO getFilmDAO() {
