@@ -1,4 +1,6 @@
 package view;
 
-public class CatalogoView {
+import javax.swing.*;
+
+public class CatalogoView extends JPanel {
 }

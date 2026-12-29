@@ -1,4 +1,6 @@
 package view;
 
-public class AccountView {
+import javax.swing.*;
+
+public class AccountView extends JPanel {
 }

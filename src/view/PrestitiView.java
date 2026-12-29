@@ -1,4 +1,6 @@
 package view;
 
-public class PrestitiView {
+import javax.swing.*;
+
+public class PrestitiView extends JPanel {
 }
