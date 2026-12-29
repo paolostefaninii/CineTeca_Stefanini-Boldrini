@@ -26,9 +26,9 @@ public class PrestitoDAOFile implements PrestitoDAO{
         List<String> righe = FileUtil.leggi(this.filePath);
         List<Prestito> prestitiPerSocio = new ArrayList<>();
         for (String riga : righe){
-            Prestito tmp = this.creaOggetto(riga);
-            if (tmp.getSocio().equals(socio)&&this.haStatoValido(tmp,stati)) {
-                prestitiPerSocio.add(tmp);
+            String[] campi = riga.split(Config.get("regex"),-1);
+            if (campi[2].equals(socio.getTessera())&&haStatoValido(campi[3],stati)){
+                prestitiPerSocio.add(this.creaOggetto(riga));
             }
         }
         return prestitiPerSocio;
@@ -40,9 +40,9 @@ public class PrestitoDAOFile implements PrestitoDAO{
         List<String> righe = FileUtil.leggi(this.filePath);
         List<Prestito> prestiti = new ArrayList<>();
         for (String riga : righe){
-            Prestito tmp = creaOggetto(riga);
-            if (this.haStatoValido(tmp,stati)){
-                prestiti.add(tmp);
+            String[] campi = riga.split(Config.get("regex"),-1);
+            if (this.haStatoValido(campi[3],stati)){
+                prestiti.add(this.creaOggetto(riga));
             }
         }
         return prestiti;
@@ -53,9 +53,10 @@ public class PrestitoDAOFile implements PrestitoDAO{
         List<String> righe = FileUtil.leggi(this.filePath);
         List<Prestito> prestitiPerFilm = new ArrayList<>();
         for (String riga : righe){
-            Prestito tmp = this.creaOggetto(riga);
-            if (tmp.getCopia().getFilm().equals(film)&&haStatoValido(tmp,stati)){
-                prestitiPerFilm.add(tmp);
+            String[] campi = riga.split(Config.get("regex"),-1);
+            Copia copia = DAOFactory.getInstance().getCopiaDAO().findById(campi[1]);
+            if (copia!=null&&copia.getFilm().equals(film)&&haStatoValido(campi[3],stati)){
+                prestitiPerFilm.add(this.creaOggetto(riga));
             }
         }
         return prestitiPerFilm;
@@ -72,17 +73,16 @@ public class PrestitoDAOFile implements PrestitoDAO{
     @Override
     public void update(Prestito prestito) {
         if (prestito==null) return;
-        List<String> righe = FileUtil.leggi(filePath);
+        List<String> righe = FileUtil.leggi(this.filePath);
         boolean continua = true;
         for (int i=0;i<righe.size()&&continua;i++){
-            Prestito tmp = this.creaOggetto(righe.get(i));
-            if (tmp.equals(prestito)){
-                righe.set(i,this.creaRiga(prestito));
+            String[] campi = righe.get(i).split(Config.get("regex"),-1);
+            if (campi[0].equals(prestito.getCodice())){
+                String riga = this.creaRiga(prestito);
+                righe.set(i,riga);
+                FileUtil.scrivi(this.filePath,righe);
                 continua = false;
             }
-        }
-        if (!continua){
-            FileUtil.scrivi(filePath,righe);
         }
     }
 
@@ -92,13 +92,13 @@ public class PrestitoDAOFile implements PrestitoDAO{
         List<String> righe = FileUtil.leggi(filePath);
         boolean continua = true;
         for (int i=0;i<righe.size()&&continua;i++){
-            Prestito tmp = this.creaOggetto(righe.get(i));
-            if (tmp.getCodice().equals(key)){
+            String[] campi = righe.get(i).split(Config.get("regex"),-1);
+            if (campi[0].equals(key)){
                 righe.remove(i);
+                FileUtil.scrivi(this.filePath,righe);
                 continua = false;
             }
         }
-        FileUtil.scrivi(this.filePath,righe);
     }
 
     @Override
@@ -106,9 +106,9 @@ public class PrestitoDAOFile implements PrestitoDAO{
         if (key==null) return null;
         List<String> righe = FileUtil.leggi(filePath);
         for (String riga : righe){
-            Prestito tmp = this.creaOggetto(riga);
-            if (tmp.getCodice().equals(key)){
-                return tmp;
+            String[] campi = riga.split(Config.get("regex"),-1);
+            if (campi[0].equals(key)){
+                return this.creaOggetto(riga);
             }
         }
         return null;
@@ -154,13 +154,13 @@ public class PrestitoDAOFile implements PrestitoDAO{
         return String.join(Config.get("regex"),codice,copia,socio,statoPrestito,dataRichiesta,dataConsegna,dataRestituzione,dataScadenza,rinnovato);
     }
 
-    private boolean haStatoValido(Prestito prestito, List<StatoPrestito> stati){
-        if (prestito==null || stati == null){
+    private boolean haStatoValido(String stato, List<StatoPrestito> stati){
+        if (stato==null || stati == null || stato==""){
             return false;
         }
         boolean statoCorretto = false;
         for (int i=0;i<stati.size()&&!statoCorretto;i++){
-            if (prestito.getStatoPrestito()==stati.get(i)){
+            if (StatoPrestito.valueOf(stato)==stati.get(i)){
                 statoCorretto = true;
             }
         }

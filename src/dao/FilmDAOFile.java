@@ -22,12 +22,13 @@ public class FilmDAOFile implements FilmDAO{
 
     @Override
     public List<Film> findByTitolo(String titolo) {
-        List<String> righeFilm = FileUtil.leggi(filePath);
+        if (titolo==null) return new ArrayList<>();
+        List<String> righeFilm = FileUtil.leggi(this.filePath);
         List<Film> filmTrovati = new ArrayList<>();
         for (String riga : righeFilm){
-            Film film = this.creaOggetto(riga);
-            if (titolo.equals(film.getTitolo())){
-                filmTrovati.add(film);
+            String[] campi = riga.split(Config.get("regex"),-1);
+            if (titolo.equals(campi[1])){
+                filmTrovati.add(this.creaOggetto(riga));
             }
         }
         return filmTrovati;
@@ -35,12 +36,13 @@ public class FilmDAOFile implements FilmDAO{
 
     @Override
     public List<Film> findByGenere(Genere genere) {
-        List<String> righeFilm = FileUtil.leggi(filePath);
+        if (genere==null) return new ArrayList<>();
+        List<String> righeFilm = FileUtil.leggi(this.filePath);
         List<Film> filmTrovati = new ArrayList<>();
         for (String riga : righeFilm){
-            Film film = this.creaOggetto(riga);
-            if (genere.equals(film.getGenere())){
-                filmTrovati.add(film);
+            String[] campi = riga.split(Config.get("regex"),-1);
+            if (!campi[4].equals("")&&genere.equals(Genere.valueOf(campi[4]))){
+                filmTrovati.add(this.creaOggetto(riga));
             }
         }
         return filmTrovati;
@@ -48,25 +50,27 @@ public class FilmDAOFile implements FilmDAO{
 
     @Override
     public List<Film> findByRegista(Regista regista) {
-        List<String> righeFilm = FileUtil.leggi(filePath);
+        if (regista==null) return new ArrayList<>();
+        List<String> righeFilm = FileUtil.leggi(this.filePath);
         List<Film> filmTrovati = new ArrayList<>();
         for (String riga : righeFilm){
-            Film film = this.creaOggetto(riga);
-            if (regista.equals(film.getRegista())){
-                filmTrovati.add(film);
+            String[] campi = riga.split(Config.get("regex"),-1);
+            if (regista.getCodice().equals(campi[5])){
+                filmTrovati.add(this.creaOggetto(riga));
             }
         }
         return filmTrovati;
     }
 
     @Override
-    public List<Film> findByAnno(int anno) {
-        List<String> righeFilm = FileUtil.leggi(filePath);
+    public List<Film> findByAnno(Integer anno) {
+        if (anno==null) return new ArrayList<>();
+        List<String> righeFilm = FileUtil.leggi(this.filePath);
         List<Film> filmTrovati = new ArrayList<>();
         for (String riga : righeFilm){
-            Film film = this.creaOggetto(riga);
-            if (film.getAnno() == anno){
-                filmTrovati.add(film);
+            String[] campi = riga.split(Config.get("regex"),-1);
+            if (!campi[2].equals("")&&anno==Integer.parseInt(campi[2])){
+                filmTrovati.add(this.creaOggetto(riga));
             }
         }
         return filmTrovati;
@@ -86,42 +90,45 @@ public class FilmDAOFile implements FilmDAO{
 
     @Override
     public void update(Film film) {
-        List<String> righe = FileUtil.leggi(filePath);
+        if (film==null) return;
+        List<String> righe = FileUtil.leggi(this.filePath);
         boolean continua = true;
         for (int i=0;i<righe.size() && continua;i++){
-            Film tmp = this.creaOggetto(righe.get(i));
-            if (tmp.equals(film)){
+            String[] campi = righe.get(i).split(Config.get("regex"),-1);
+            if (campi[0].equals(film.getCodice())){
                 righe.set(i,creaRiga(film));
+                FileUtil.scrivi(filePath,righe);
                 continua = false;
             }
         }
-        FileUtil.scrivi(filePath,righe);
+
     }
 
     @Override
     public void delete(String key) {
-        List<String> righe = FileUtil.leggi(filePath);
+        if (key==null) return;
+        List<String> righe = FileUtil.leggi(this.filePath);
         boolean continua = true;
         for (int i=0;i<righe.size()&&continua;i++){
-            Film tmp = creaOggetto(righe.get(i));
-            if (tmp.getCodice().equals(key)){
-                tmp.setEliminato(true);
-                righe.set(i,creaRiga(tmp));
+            String[] campi = righe.get(i).split(Config.get("regex"),-1);
+            if (campi[0].equals(key)){
+                Film film = this.creaOggetto(righe.get(i));
+                film.setEliminato(true);
+                righe.set(i,this.creaRiga(film));
+                FileUtil.scrivi(filePath,righe);
                 continua = false;
             }
-        }
-        if (!continua){
-            FileUtil.scrivi(filePath,righe);
         }
     }
 
     @Override
     public Film findById(String key) {
-        List<String> righe = FileUtil.leggi(filePath);
+        if (key==null) return null;
+        List<String> righe = FileUtil.leggi(this.filePath);
         for (String riga : righe){
-            Film film = this.creaOggetto(riga);
-            if (film.getCodice().equals(key)){
-                return film;
+            String[] campi = riga.split(Config.get("regex"),-1);
+            if (campi[0].equals(key)){
+                return this.creaOggetto(riga);
             }
         }
         return null;

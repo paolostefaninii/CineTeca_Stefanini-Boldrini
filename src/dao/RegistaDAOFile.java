@@ -1,31 +1,33 @@
 package dao;
 
+import model.Regista;
+
 import java.util.List;
 
 public class RegistaDAOFile implements RegistaDAO{
 
     @Override
-    public void insert(Object o) {
+    public void insert(Regista regista) {
 
     }
 
     @Override
-    public void update(Object o) {
+    public void update(Regista regista) {
 
     }
 
     @Override
-    public void delete(Object key) {
+    public void delete(String key) {
 
     }
 
     @Override
-    public Object findById(Object key) {
+    public Regista findById(String key) {
         return null;
     }
 
     @Override
-    public List findAll() {
+    public List<Regista> findAll() {
         return List.of();
     }
 }

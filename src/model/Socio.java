@@ -10,10 +10,10 @@ public class Socio {
     private String email;
     private String telefono;
     private LocalDate dataIscrizione;
-    private boolean attivo;
-    private boolean eliminato;
+    private Boolean attivo;
+    private Boolean eliminato;
 
-    public Socio(String tessera, String nome, String cognome, String email, String telefono, LocalDate dataIscrizione, boolean attivo, boolean eliminato) {
+    public Socio(String tessera, String nome, String cognome, String email, String telefono, LocalDate dataIscrizione, Boolean attivo, Boolean eliminato) {
         this.setTessera(tessera);
         this.setNome(nome);
         this.setCognome(cognome);
@@ -72,19 +72,19 @@ public class Socio {
         this.dataIscrizione = dataIscrizione;
     }
 
-    public boolean isAttivo() {
+    public Boolean isAttivo() {
         return this.attivo;
     }
 
-    public void setAttivo(boolean attivo) {
+    public void setAttivo(Boolean attivo) {
         this.attivo = attivo;
     }
 
-    public boolean isEliminato() {
+    public Boolean isEliminato() {
         return this.eliminato;
     }
 
-    public void setEliminato(boolean eliminato) {
+    public void setEliminato(Boolean eliminato) {
         this.eliminato = eliminato;
     }
 
