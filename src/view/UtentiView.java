@@ -1,60 +1,130 @@
 package view;
 
-import model.Socio;
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
 import javax.swing.*;
+import javax.swing.border.EmptyBorder;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
 import java.awt.*;
+import java.awt.event.ActionListener;
+
 import view.TableModel.SociTableModel;
+import view.TableModel.UtentiTableModel;
+import view.components.Bottone;
+import view.components.IntestazioneView;
 
 public class UtentiView extends JPanel {
 
-    private SociTableModel modelloSoci = new SociTableModel();
-    private JTable tabellaSoci = new JTable(modelloSoci);
+    private IntestazioneView intestazioneView;
+    private SociTableModel sociTableModel = new SociTableModel();
+    private UtentiTableModel utentiTableModel = new UtentiTableModel();
+    private JTable sociTable;
+    private JTable utentiTable;
+    private JScrollPane sociScrollPane;
+    private JScrollPane utentiScrollPane;
+    private CardLayout cardLayout;
+    private JPanel centro;
 
-    private JTextField txtCerca = new JTextField(20);
+    private JPanel pannelloAmministratore;
+    private JButton modificaButton;
+    private JButton eliminaButton;
+    private JButton nuovoCineastaButton;
 
-    private JComboBox<String> cmbStato = new JComboBox<>(new String[] { "Tutti", "Attivi", "Non attivi" });
-
-    private JButton btnCerca = new JButton("Cerca");
-    private JButton btnDisattiva = new JButton("Disattiva");
-    private JButton btnStorico = new JButton("Storico");
-    private JButton btnModifica = new JButton("Modifica");
-
-    public UtentiView() {
+    public UtentiView(){
         setLayout(new BorderLayout());
+        this.intestazioneView = new IntestazioneView();
+        this.intestazioneView.setNomePagina("Utenti");
+        add(this.intestazioneView,BorderLayout.NORTH);
+        this.cardLayout = new CardLayout();
+        this.centro = this.creaCentro();
+        add(this.centro,BorderLayout.CENTER);
+        add(this.creaBottoni(),BorderLayout.SOUTH);
+        this.mostraAmministratore();
+    }
 
-        tabellaSoci.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+    public JPanel creaCentro(){
+        JPanel panel = new JPanel(cardLayout);
+        this.sociTable = new JTable(this.sociTableModel);
+        this.utentiTable = new JTable(this.utentiTableModel);
+        this.sociTable.setRowHeight(34);
+        this.sociTable.setShowVerticalLines(false);
+        this.sociTable.setSelectionBackground(new Color(221, 224, 245));
+        this.sociTable.setFillsViewportHeight(true);
+        this.sociTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-        add(new JScrollPane(tabellaSoci), BorderLayout.CENTER);
+        this.utentiTable.setRowHeight(34);
+        this.utentiTable.setShowVerticalLines(false);
+        this.utentiTable.setSelectionBackground(new Color(221, 224, 245));
+        this.utentiTable.setFillsViewportHeight(true);
+        this.utentiTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-        JPanel pannelloCerca = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        pannelloCerca.add(new JLabel("Cerca:"));
-        pannelloCerca.add(txtCerca);
-        pannelloCerca.add(new JLabel("Stato:"));
-        pannelloCerca.add(cmbStato);
-        pannelloCerca.add(btnCerca);
-        add(pannelloCerca, BorderLayout.NORTH);
+        this.sociScrollPane = new JScrollPane(this.sociTable);
+        sociScrollPane.setBorder(BorderFactory.createCompoundBorder(
+                new EmptyBorder(0, 20, 10, 20),
+                BorderFactory.createLineBorder(ColoriApp.BORDO)));
 
-        JPanel pulsanti = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        pulsanti.add(btnDisattiva);
-        pulsanti.add(btnStorico);
-        pulsanti.add(btnModifica);
-        add(pulsanti, BorderLayout.SOUTH);
+        this.utentiScrollPane = new JScrollPane(this.utentiTable);
+        utentiScrollPane.setBorder(BorderFactory.createCompoundBorder(
+                new EmptyBorder(0, 20, 10, 20),
+                BorderFactory.createLineBorder(ColoriApp.BORDO)));
 
-        List<Socio> soci = new ArrayList<>();
-        soci.add(new Socio("T-0098", "Andrea", "Bassi", "andrea@example.com", "000 000 0098",
-                LocalDate.of(2025, 9, 12), true, false));
-        soci.add(new Socio("T-0117", "Marta", "Conti", "marta@example.com", "000 000 0117",
-                LocalDate.of(2026, 3, 5), true, false));
-        soci.add(new Socio("T-0102", "Sara", "Greco", "sara@example.com", "000 000 0102",
-                LocalDate.of(2025, 11, 20), true, false));
-        soci.add(new Socio("T-0075", "Ivo", "Longo", "ivo@example.com", "000 000 0075",
-                LocalDate.of(2025, 4, 8), false, false));
-        soci.add(new Socio("T-0121", "Omar", "Villa", "omar@example.com", "000 000 0121",
-                LocalDate.of(2026, 6, 15), true, false));
-        modelloSoci.setRighe(soci);
+        panel.add(sociScrollPane,"soci");
+        panel.add(utentiScrollPane,"utenti");
+        return panel;
+    }
+
+    public JPanel creaBottoni(){
+        JPanel panel = new JPanel();
+        panel.setLayout(new BorderLayout());
+        this.modificaButton = new Bottone("Modifica", Bottone.Stile.SECONDARIO);
+        this.eliminaButton = new Bottone("Elimina", Bottone.Stile.ELIMINAZIONE);
+        this.nuovoCineastaButton = new Bottone("Crea Cineasta", Bottone.Stile.PRIMARIO);
+        this.pannelloAmministratore = new JPanel();
+        this.pannelloAmministratore.add(this.nuovoCineastaButton);
+        JPanel bottoniPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        bottoniPanel.add(this.modificaButton);
+        bottoniPanel.add(this.eliminaButton);
+        bottoniPanel.add(this.pannelloAmministratore);
+
+        ListSelectionListener l = new ListSelectionListener() {
+            @Override
+            public void valueChanged(ListSelectionEvent e) {
+                bottoniAttivi(sociTable.getSelectedRow()>=0||utentiTable.getSelectedRow()>=0);
+            }
+        };
+        bottoniAttivi(false);
+        sociTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        utentiTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        sociTable.getSelectionModel().addListSelectionListener(l);
+        utentiTable.getSelectionModel().addListSelectionListener(l);
+        panel.add(bottoniPanel,BorderLayout.EAST);
+        return panel;
+    }
+
+    private void bottoniAttivi(boolean attivi){
+        this.modificaButton.setEnabled(attivi);
+        this.eliminaButton.setEnabled(attivi);
+    }
+
+    public void mostraCineteca(){
+        cardLayout.show(centro,"soci");
+        this.pannelloAmministratore.setVisible(false);
+    }
+
+    public void mostraAmministratore(){
+        cardLayout.show(centro,"utenti");
+        this.pannelloAmministratore.setVisible(true);
+    }
+
+    public void addModificaButtonListener(ActionListener l){
+        this.modificaButton.addActionListener(l);
+    }
+
+    public void addEliminaButtonListener(ActionListener l){
+        this.eliminaButton.addActionListener(l);
+    }
+
+    public void addCreaNuovoCineastaListener(ActionListener l){
+        this.nuovoCineastaButton.addActionListener(l);
     }
 
 }

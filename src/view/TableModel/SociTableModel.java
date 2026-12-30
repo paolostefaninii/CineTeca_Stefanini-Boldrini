@@ -6,7 +6,7 @@ import java.util.List;
 import java.time.LocalDate;
 public class SociTableModel extends AbstractTableModel {
     private List<Socio> soci = new ArrayList<>();
-    private String[] colonne = {"Tessera", "Nome", "Cognome", "Email", "Telefono", "Data iscrizione", "Attivo"};
+    private String[] colonne = {"Tessera", "Nome", "Cognome", "Email", "Data-Iscrizione","Stato"};
 
     public void setRighe(List<Socio> soci) {
         this.soci = new ArrayList<>(soci);
@@ -41,10 +41,8 @@ public class SociTableModel extends AbstractTableModel {
             case 3:
                 return socio.getEmail();
             case 4:
-                return socio.getTelefono();
+               return socio.getDataIscrizione();
             case 5:
-                return socio.getDataIscrizione();
-            case 6:
                 return socio.isAttivo();
             default:
                 return null;
@@ -57,9 +55,9 @@ public class SociTableModel extends AbstractTableModel {
 
     public Class<?> getColumnClass(int columnIndex) {
         switch (columnIndex) {
-            case 5:
+            case 4:
                 return LocalDate.class;
-            case 6:
+            case 5:
                 return Boolean.class;
             default:
                 return String.class;

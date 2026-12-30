@@ -48,6 +48,38 @@ public class NavbarView extends JPanel {
         return bottone;
     }
 
+    public void mostraOspite(){
+        this.catalogoButton.setVisible(true);
+        this.prestitiButton.setVisible(false);
+        this.utentiButton.setVisible(false);
+        this.sistemaButton.setVisible(false);
+        this.accountButton.setVisible(false);
+    }
+
+    public void mostraSocio(){
+        this.catalogoButton.setVisible(true);
+        this.prestitiButton.setVisible(true);
+        this.utentiButton.setVisible(false);
+        this.sistemaButton.setVisible(false);
+        this.accountButton.setVisible(true);
+    }
+
+    public void mostraCineteca(){
+        this.catalogoButton.setVisible(true);
+        this.prestitiButton.setVisible(true);
+        this.utentiButton.setVisible(true);
+        this.sistemaButton.setVisible(false);
+        this.accountButton.setVisible(true);
+    }
+
+    public void mostraAmministratore(){
+        this.catalogoButton.setVisible(true);
+        this.prestitiButton.setVisible(true);
+        this.utentiButton.setVisible(true);
+        this.sistemaButton.setVisible(true);
+        this.accountButton.setVisible(true);
+    }
+
     public void setCatalogoButtonVisible(boolean visible) {
         catalogoButton.setVisible(visible);
     }

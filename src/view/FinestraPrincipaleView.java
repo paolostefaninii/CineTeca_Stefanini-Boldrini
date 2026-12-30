@@ -40,4 +40,7 @@ public class FinestraPrincipaleView extends JFrame {
         schede.show(centro, nome);
     }
 
+    public NavbarView getNavbar(){
+        return this.navbar;
+    }
 }

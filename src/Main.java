@@ -19,6 +19,7 @@ public class Main {
                 UtentiView utentiView = new UtentiView();
                 finestra.creaScheda(utentiView, "UTENTI");
                 finestra.setVisible(true);
+                finestra.getNavbar().mostraAmministratore();
             }
         });
     }
