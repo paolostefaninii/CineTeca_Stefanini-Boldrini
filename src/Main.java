@@ -1,7 +1,4 @@
-import view.CatalogoView;
-import view.FinestraPrincipaleView;
-import view.PrestitiView;
-import view.UtentiView;
+import view.*;
 import com.formdev.flatlaf.themes.FlatMacLightLaf;
 import javax.swing.*;
 
@@ -18,6 +15,8 @@ public class Main {
                 finestra.creaScheda(prestitiView,"PRESTITI");
                 UtentiView utentiView = new UtentiView();
                 finestra.creaScheda(utentiView, "UTENTI");
+                SistemaView sistemaView = new SistemaView();
+                finestra.creaScheda(sistemaView,"SISTEMA");
                 finestra.setVisible(true);
                 finestra.getNavbar().mostraAmministratore();
             }
