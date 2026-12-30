@@ -1,18 +1,18 @@
 package view;
 
-import model.Ruolo;
 import view.TableModel.FilmTableModel;
+import view.components.Bottone;
+import view.components.IntestazioneView;
 
 import javax.swing.*;
-import javax.swing.border.Border;
 import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
-import javax.swing.border.MatteBorder;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.event.TableModelEvent;
 import javax.swing.event.TableModelListener;
 import java.awt.*;
+import java.awt.event.ActionListener;
 
 public class CatalogoView extends JPanel {
     private FilmTableModel tabellaFilm = new FilmTableModel();
@@ -40,7 +40,6 @@ public class CatalogoView extends JPanel {
     private JButton modifica;
     private JButton nuovoFilm;
 
-    private enum Stile { PRIMARIO, SECONDARIO, ELIMINAZIONE};
 
     public CatalogoView() {
         setLayout(new BorderLayout());
@@ -74,7 +73,7 @@ public class CatalogoView extends JPanel {
         stilizzaCampo(this.annoField);
         aggiungiFiltro(panel, "Anno", this.annoField);
 
-        this.bottoneCerca = this.creaBottone("Cerca",Stile.PRIMARIO);
+        this.bottoneCerca = new Bottone("Cerca",Bottone.Stile.PRIMARIO);
         panel.add(this.bottoneCerca);
 
         panel.setBorder(new EmptyBorder(10, 15, 10, 15));
@@ -126,14 +125,14 @@ public class CatalogoView extends JPanel {
         });
         panel.add(this.numeroFilm,BorderLayout.WEST);
 
-        this.accediPerRichiedere = this.creaBottone("Accedi per richiedere",Stile.PRIMARIO);
-        this.mostraSchedaFilm = this.creaBottone("Mostra scheda film",Stile.SECONDARIO);
-        this.richiediPrestito = this.creaBottone("Richiedi prestito",Stile.PRIMARIO);
-        this.esportaCSV = this.creaBottone("Esporta CSV", Stile.SECONDARIO);
-        this.elimina = this.creaBottone("Elimina", Stile.ELIMINAZIONE);
-        this.copie = this.creaBottone("Copie", Stile.SECONDARIO);
-        this.modifica = this.creaBottone("Modifica", Stile.SECONDARIO);
-        this.nuovoFilm = this.creaBottone("Nuovo film", Stile.PRIMARIO);
+        this.accediPerRichiedere = new Bottone("Accedi per richiedere", Bottone.Stile.PRIMARIO);
+        this.mostraSchedaFilm = new Bottone("Mostra scheda film",Bottone.Stile.SECONDARIO);
+        this.richiediPrestito = new Bottone("Richiedi prestito",Bottone.Stile.PRIMARIO);
+        this.esportaCSV = new Bottone("Esporta CSV", Bottone.Stile.SECONDARIO);
+        this.elimina = new Bottone("Elimina", Bottone.Stile.ELIMINAZIONE);
+        this.copie = new Bottone("Copie", Bottone.Stile.SECONDARIO);
+        this.modifica = new Bottone("Modifica", Bottone.Stile.SECONDARIO);
+        this.nuovoFilm = new Bottone("Nuovo film", Bottone.Stile.PRIMARIO);
 
         this.pannelloOspite = new JPanel();
         this.pannelloOspite.add(this.accediPerRichiedere);
@@ -171,33 +170,6 @@ public class CatalogoView extends JPanel {
         return panel;
     }
 
-    private JButton creaBottone(String testo, Stile stile){
-        JButton button = new JButton(testo);
-        button.setFocusPainted(false);
-        Color bordo = ColoriApp.BORDO;
-        switch (stile){
-            case Stile.PRIMARIO:
-                button.setBackground(ColoriApp.PRINCIPALE);
-                button.setForeground(Color.WHITE);
-                break;
-            case Stile.SECONDARIO:
-                button.setBackground(Color.WHITE);
-                break;
-            case Stile.ELIMINAZIONE:
-                button.setBackground(Color.WHITE);
-                button.setForeground(ColoriApp.AVVISO);
-                bordo = ColoriApp.AVVISO;
-                break;
-        }
-        button.setBorder(
-                new CompoundBorder(
-                        BorderFactory.createLineBorder(bordo,1,true),
-                        BorderFactory.createEmptyBorder(5,10,5,10)
-                )
-        );
-        return button;
-    }
-
     private void bottoniPerFilmSelezionato(boolean selezionato){
         this.mostraSchedaFilm.setEnabled(selezionato);
         this.richiediPrestito.setEnabled(selezionato);
@@ -223,4 +195,14 @@ public class CatalogoView extends JPanel {
         this.pannelloSocio.setVisible(false);
         this.pannelloCineasta.setVisible(true);
     }
+
+    public void addCercaListener(ActionListener l) { bottoneCerca.addActionListener(l); }
+    public void addAccediListener(ActionListener l) { accediPerRichiedere.addActionListener(l); }
+    public void addMostraSchedaListener(ActionListener l) { mostraSchedaFilm.addActionListener(l); }
+    public void addRichiediPrestitoListener(ActionListener l) { richiediPrestito.addActionListener(l); }
+    public void addEsportaCSVListener(ActionListener l) { esportaCSV.addActionListener(l); }
+    public void addEliminaListener(ActionListener l) { elimina.addActionListener(l); }
+    public void addCopieListener(ActionListener l) { copie.addActionListener(l); }
+    public void addModificaListener(ActionListener l) { modifica.addActionListener(l); }
+    public void addNuovoFilmListener(ActionListener l) { nuovoFilm.addActionListener(l); }
 }

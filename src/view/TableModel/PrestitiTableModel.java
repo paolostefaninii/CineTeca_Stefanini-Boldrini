@@ -11,8 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 public class PrestitiTableModel extends AbstractTableModel {
 
-private final String[] colonne = {"Film", "Supporto", "Richiesta", "Consegna",
-        "Scadenza", "Restituzione", "Stato", "Rinnovato"};
+private final String[] colonne = {"Codice","Film","Supporto","Stato","Scadenza","Restituito il"};
 
 private List<Prestito> righe;
 
@@ -23,7 +22,6 @@ public PrestitiTableModel() {
 public void setRighe(List<Prestito> righe) {
     this.righe = new ArrayList<>(righe);
     fireTableDataChanged();
-
 }
 
 public Prestito getRiga(int indice){
@@ -47,17 +45,14 @@ public String getColumnName(int col) {
 
 @Override
 public Class<?> getColumnClass(int col) {
-    if (col == 1) {
+    if (col==2){
         return Supporto.class;
     }
-    if (col == 2 || col == 3 || col == 4 || col == 5) {
-        return LocalDate.class;
-    }
-    if (col == 6) {
+    if (col==3){
         return StatoPrestito.class;
     }
-    if (col == 7) {
-        return Boolean.class;
+    if (col==4||col==5){
+        return LocalDate.class;
     }
     return String.class;
 }
@@ -67,21 +62,12 @@ public Object getValueAt(int rowIndex, int columnIndex) {
     Prestito prestito = righe.get(rowIndex);
     switch (columnIndex) {
         case 0:
-            return prestito.getCopia().getFilm().getTitolo();
-        case 1:
-            return prestito.getCopia().getSupporto();
-        case 2:
-            return prestito.getDataRichiesta();
-        case 3:
-            return prestito.getDataConsegna();
-        case 4:
-            return prestito.getDataScadenza();
-        case 5:
-            return prestito.getDataRestituzione();
-        case 6:
-            return prestito.getStatoPrestito();
-        case 7:
-            return prestito.isRinnovato();
+            return prestito.getCodice();
+        case 1: return prestito.getCopia().getFilm().getTitolo();
+        case 2: return prestito.getCopia().getSupporto();
+        case 3: return prestito.getStatoPrestito();
+        case 4: return prestito.getDataScadenza();
+        case 5: return prestito.getDataRestituzione();
         default:
             return null;
     }
