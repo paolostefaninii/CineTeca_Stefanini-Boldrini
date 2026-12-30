@@ -58,10 +58,18 @@ public class SistemaView extends JPanel {
         );
     }
 
+    public void setMaxPrestitiApertiFieldText(String text){
+        this.maxDurataGiorniPrestitoField.setText(text);
+    }
+
+    public void setMaxDurataGiorniPrestitoFieldText(String text){
+        this.maxDurataGiorniPrestitoField.setText(text);
+    }
+
     public String getMaxPrestitiApertiText(){
         return this.maxPrestitiApertiField.getText();
     }
-    
+
     public String getMaxGiorniPrestitiText(){
         return this.maxDurataGiorniPrestitoField.getText();
     }
