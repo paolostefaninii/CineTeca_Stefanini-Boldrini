@@ -1,11 +1,17 @@
 package view;
 
+import model.Ruolo;
 import view.TableModel.FilmTableModel;
 
 import javax.swing.*;
+import javax.swing.border.Border;
 import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.MatteBorder;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
+import javax.swing.event.TableModelEvent;
+import javax.swing.event.TableModelListener;
 import java.awt.*;
 
 public class CatalogoView extends JPanel {
@@ -21,6 +27,9 @@ public class CatalogoView extends JPanel {
 
     private JTable tabellaCatalogo;
 
+    private JPanel pannelloOspite;
+    private JPanel pannelloSocio;
+    private JPanel pannelloCineasta;
     private JLabel numeroFilm;
     private JButton accediPerRichiedere;
     private JButton mostraSchedaFilm;
@@ -30,6 +39,8 @@ public class CatalogoView extends JPanel {
     private JButton copie;
     private JButton modifica;
     private JButton nuovoFilm;
+
+    private enum Stile { PRIMARIO, SECONDARIO, ELIMINAZIONE};
 
     public CatalogoView() {
         setLayout(new BorderLayout());
@@ -66,6 +77,10 @@ public class CatalogoView extends JPanel {
         return intestazione;
     }
 
+    public void setNomeAccount(String nomeAccount, Ruolo ruolo){
+        this.nomeAccount.setText(nomeAccount+", "+ruolo.toString());
+    }
+
     private JPanel sezioneFiltri() {
         JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEFT));
 
@@ -85,9 +100,7 @@ public class CatalogoView extends JPanel {
         stilizzaCampo(this.annoField);
         aggiungiFiltro(panel, "Anno", this.annoField);
 
-        this.bottoneCerca = new JButton("Cerca");
-        this.bottoneCerca.setBackground(Color.WHITE);
-        stilizzaBottone(this.bottoneCerca);
+        this.bottoneCerca = this.creaBottone("Cerca",Stile.SECONDARIO);
         panel.add(this.bottoneCerca);
 
         panel.setBorder(new EmptyBorder(10, 15, 10, 15));
@@ -106,15 +119,6 @@ public class CatalogoView extends JPanel {
                 BorderFactory.createCompoundBorder(
                         BorderFactory.createLineBorder(ColoriApp.BORDO, 1, true),
                         new EmptyBorder(5, 6, 5, 6)
-                )
-        );
-    }
-
-    public void stilizzaBottone(JButton button){
-        button.setBorder(
-                BorderFactory.createCompoundBorder(
-                        BorderFactory.createLineBorder(ColoriApp.BORDO, 1, true),
-                        new EmptyBorder(5, 10, 5, 10)
                 )
         );
     }
@@ -139,55 +143,110 @@ public class CatalogoView extends JPanel {
     private JPanel pulsanti(){
         JPanel panel = new JPanel();
         panel.setLayout(new BorderLayout());
-        this.numeroFilm = new JLabel("n film");
+        this.numeroFilm = new JLabel(tabellaFilm.getRowCount() + " film");
+        this.tabellaFilm.addTableModelListener(new TableModelListener() {
+            @Override
+            public void tableChanged(TableModelEvent e) {
+                numeroFilm.setText(tabellaFilm.getRowCount()+" film");
+            }
+        });
         panel.add(this.numeroFilm,BorderLayout.WEST);
+
+        this.accediPerRichiedere = this.creaBottone("Accedi per richiedere",Stile.PRIMARIO);
+        this.mostraSchedaFilm = this.creaBottone("Mostra scheda film",Stile.SECONDARIO);
+        this.richiediPrestito = this.creaBottone("Richiedi prestito",Stile.PRIMARIO);
+        this.esportaCSV = this.creaBottone("Esporta CSV", Stile.SECONDARIO);
+        this.elimina = this.creaBottone("Elimina", Stile.ELIMINAZIONE);
+        this.copie = this.creaBottone("Copie", Stile.SECONDARIO);
+        this.modifica = this.creaBottone("Modifica", Stile.SECONDARIO);
+        this.nuovoFilm = this.creaBottone("Nuovo film", Stile.PRIMARIO);
+
+        this.pannelloOspite = new JPanel();
+        this.pannelloOspite.add(this.accediPerRichiedere);
+
+        this.pannelloSocio = new JPanel();
+        this.pannelloSocio.add(this.richiediPrestito);
+
+        this.pannelloCineasta = new JPanel();
+        this.pannelloCineasta.add(this.esportaCSV);
+        this.pannelloCineasta.add(this.elimina);
+        this.pannelloCineasta.add(this.copie);
+        this.pannelloCineasta.add(this.modifica);
+        this.pannelloCineasta.add(this.nuovoFilm);
 
         JPanel bottoniPanel = new JPanel();
         bottoniPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
-        this.accediPerRichiedere = new JButton("Accedi per richedere");
-        this.accediPerRichiedere.setBackground(ColoriApp.PRINCIPALE);
-        this.accediPerRichiedere.setForeground(Color.WHITE);
-        this.stilizzaBottone(this.accediPerRichiedere);
-        bottoniPanel.add(this.accediPerRichiedere);
-        this.mostraSchedaFilm = new JButton("Mostra scheda film");
-        this.stilizzaBottone(this.mostraSchedaFilm);
         bottoniPanel.add(this.mostraSchedaFilm);
-        this.richiediPrestito = new JButton("Richiedi prestito");
-        this.richiediPrestito.setBackground(ColoriApp.PRINCIPALE);
-        this.richiediPrestito.setForeground(Color.WHITE);
-        this.stilizzaBottone(this.richiediPrestito);
-        bottoniPanel.add(this.richiediPrestito);
-        this.esportaCSV = new JButton("Esporta CSV");
-        this.stilizzaBottone(this.esportaCSV);
-        bottoniPanel.add(this.esportaCSV);
-        this.elimina = new JButton("Elimina");
-        this.elimina.setBorder(
-                BorderFactory.createCompoundBorder(
-                        new EmptyBorder(0, 20, 10, 20),
-                        BorderFactory.createLineBorder(ColoriApp.AVVISO)
-                )
-        );
-        this.elimina.setForeground(ColoriApp.AVVISO);
-        bottoniPanel.add(this.elimina);
-        this.copie = new JButton("Copie");
-        this.stilizzaBottone(this.copie);
-        bottoniPanel.add(this.copie);
-        this.modifica = new JButton("Modifica");
-        this.stilizzaBottone(this.modifica);
-        bottoniPanel.add(this.modifica);
-        this.nuovoFilm = new JButton("Nuovo Film");
-        this.stilizzaBottone(this.nuovoFilm);
-        this.nuovoFilm.setBackground(ColoriApp.PRINCIPALE);
-        this.nuovoFilm.setForeground(Color.white);
-        bottoniPanel.add(this.nuovoFilm);
+        bottoniPanel.add(this.pannelloOspite);
+        bottoniPanel.add(this.pannelloSocio);
+        bottoniPanel.add(this.pannelloCineasta);
 
+        this.tabellaCatalogo.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        this.tabellaCatalogo.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
+            @Override
+            public void valueChanged(ListSelectionEvent e) {
+                bottoniPerFilmSelezionato(tabellaCatalogo.getSelectedRow()>=0);
+            }
+        });
+        bottoniPerFilmSelezionato(false);
+        mostraPulsantiOspite();
         panel.add(bottoniPanel,BorderLayout.EAST);
-        panel.setBorder(
+        panel.setBorder(new CompoundBorder(
+                BorderFactory.createMatteBorder(3, 0, 0, 0, ColoriApp.SFONDO),
+                BorderFactory.createEmptyBorder(10, 20, 10, 15)));
+        return panel;
+    }
+
+    private JButton creaBottone(String testo, Stile stile){
+        JButton button = new JButton(testo);
+        button.setFocusPainted(false);
+        Color bordo = ColoriApp.BORDO;
+        switch (stile){
+            case Stile.PRIMARIO:
+                button.setBackground(ColoriApp.PRINCIPALE);
+                button.setForeground(Color.WHITE);
+                break;
+            case Stile.SECONDARIO:
+                button.setBackground(Color.WHITE);
+                break;
+            case Stile.ELIMINAZIONE:
+                button.setBackground(Color.WHITE);
+                button.setForeground(ColoriApp.AVVISO);
+                bordo = ColoriApp.AVVISO;
+                break;
+        }
+        button.setBorder(
                 new CompoundBorder(
-                        new MatteBorder(3,0,0,0,ColoriApp.SFONDO),
-                        new EmptyBorder(0,10,0,10)
+                        BorderFactory.createLineBorder(bordo,1,true),
+                        BorderFactory.createEmptyBorder(5,10,5,10)
                 )
         );
-        return panel;
+        return button;
+    }
+
+    private void bottoniPerFilmSelezionato(boolean selezionato){
+        this.mostraSchedaFilm.setEnabled(selezionato);
+        this.richiediPrestito.setEnabled(selezionato);
+        this.elimina.setEnabled(selezionato);
+        this.copie.setEnabled(selezionato);
+        this.modifica.setEnabled(selezionato);
+    }
+
+    public void mostraPulsantiOspite(){
+        this.pannelloOspite.setVisible(true);
+        this.pannelloSocio.setVisible(false);
+        this.pannelloCineasta.setVisible(false);
+    }
+
+    public void mostraPulsantiSocio(){
+        this.pannelloOspite.setVisible(false);
+        this.pannelloSocio.setVisible(true);
+        this.pannelloCineasta.setVisible(false);
+    }
+
+    public void mostraPulsantiCineasta(){
+        this.pannelloOspite.setVisible(false);
+        this.pannelloSocio.setVisible(false);
+        this.pannelloCineasta.setVisible(true);
     }
 }
