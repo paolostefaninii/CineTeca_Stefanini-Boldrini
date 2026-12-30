@@ -8,6 +8,7 @@ import javax.swing.*;
 import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
+import java.awt.event.ActionListener;
 
 public class SistemaView extends JPanel {
     private IntestazioneView intestazioneView;
@@ -55,6 +56,18 @@ public class SistemaView extends JPanel {
                         new EmptyBorder(5, 6, 5, 6)
                 )
         );
+    }
+
+    public String getMaxPrestitiApertiText(){
+        return this.maxPrestitiApertiField.getText();
+    }
+    
+    public String getMaxGiorniPrestitiText(){
+        return this.maxDurataGiorniPrestitoField.getText();
+    }
+
+    public void addSalvaButtonActionListener(ActionListener l){
+        this.salva.addActionListener(l);
     }
 
 }
