@@ -3,7 +3,7 @@ import view.CatalogoView;
 import view.FinestraPrincipaleView;
 import view.PrestitiView;
 import view.UtentiView;
-
+import com.formdev.flatlaf.themes.FlatMacLightLaf;
 import javax.swing.*;
 
 public class Main {
@@ -11,6 +11,7 @@ public class Main {
         SwingUtilities.invokeLater(new Runnable() {
             @Override
             public void run() {
+                FlatMacLightLaf.setup();
                 FinestraPrincipaleView finestra = new FinestraPrincipaleView();
                 CatalogoView catalogoView = new CatalogoView();
                 finestra.creaScheda(catalogoView,"CATALOGO");
