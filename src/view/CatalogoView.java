@@ -17,7 +17,7 @@ import java.awt.*;
 public class CatalogoView extends JPanel {
     private FilmTableModel tabellaFilm = new FilmTableModel();
     private JPanel centro;
-    private JLabel nomeAccount;
+    private IntestazioneView intestazioneView;
 
     private JTextField titoloField;
     private JTextField registaField;
@@ -44,41 +44,15 @@ public class CatalogoView extends JPanel {
 
     public CatalogoView() {
         setLayout(new BorderLayout());
-
+        this.intestazioneView = new IntestazioneView();
+        this.intestazioneView.setNomePagina("Catalogo");
         this.centro = new JPanel(new BorderLayout());
         this.centro.add(sezioneFiltri(), BorderLayout.NORTH);
         this.centro.add(creaTabella(), BorderLayout.CENTER);
 
-        add(creaIntestazione(), BorderLayout.NORTH);
+        add(this.intestazioneView, BorderLayout.NORTH);
         add(this.centro, BorderLayout.CENTER);
         add(this.pulsanti(),BorderLayout.SOUTH);
-    }
-
-    private JPanel creaIntestazione() {
-        JPanel intestazione = new JPanel(new BorderLayout());
-
-        JLabel nome = new JLabel("Catalogo");
-        nome.setForeground(Color.WHITE);
-        nome.setFont(nome.getFont().deriveFont(Font.BOLD, 25f));
-        intestazione.add(nome, BorderLayout.WEST);
-
-        this.nomeAccount = new JLabel("Ospite");
-        this.nomeAccount.setForeground(Color.WHITE);
-        intestazione.add(this.nomeAccount, BorderLayout.EAST);
-
-        intestazione.setBackground(ColoriApp.PRINCIPALE);
-        intestazione.setBorder(
-                BorderFactory.createCompoundBorder(
-                        new MatteBorder(0, 0, 5, 0, ColoriApp.SECONDARIO),
-                        new EmptyBorder(15, 20, 15, 20)
-                )
-        );
-
-        return intestazione;
-    }
-
-    public void setNomeAccount(String nomeAccount, Ruolo ruolo){
-        this.nomeAccount.setText(nomeAccount+", "+ruolo.toString());
     }
 
     private JPanel sezioneFiltri() {
@@ -100,7 +74,7 @@ public class CatalogoView extends JPanel {
         stilizzaCampo(this.annoField);
         aggiungiFiltro(panel, "Anno", this.annoField);
 
-        this.bottoneCerca = this.creaBottone("Cerca",Stile.SECONDARIO);
+        this.bottoneCerca = this.creaBottone("Cerca",Stile.PRIMARIO);
         panel.add(this.bottoneCerca);
 
         panel.setBorder(new EmptyBorder(10, 15, 10, 15));

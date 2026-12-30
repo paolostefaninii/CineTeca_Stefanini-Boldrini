@@ -1,4 +1,3 @@
-import view.AccountView;
 import view.CatalogoView;
 import view.FinestraPrincipaleView;
 import view.PrestitiView;
