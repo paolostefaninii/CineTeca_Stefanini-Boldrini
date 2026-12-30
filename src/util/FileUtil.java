@@ -11,6 +11,8 @@ import java.util.List;
 
 public class FileUtil {
 
+    private FileUtil(){}
+
     public static List<String> leggi(String filePath){
         List<String> list = new ArrayList<>();
         File file = new File(filePath);

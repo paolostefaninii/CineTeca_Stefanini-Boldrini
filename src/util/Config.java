@@ -9,6 +9,8 @@ public class Config {
 
     private static final Properties properties = new Properties();
 
+    private Config(){}
+
     static {
         try (InputStream in = new FileInputStream("config.properties")) {
             properties.load(in);
