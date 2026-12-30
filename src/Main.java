@@ -14,7 +14,6 @@ public class Main {
                 CatalogoView catalogoView = new CatalogoView();
                 finestra.creaScheda(catalogoView,"CATALOGO");
                 PrestitiView prestitiView = new PrestitiView();
-                prestitiView.add(new JLabel("prestiti"));
                 finestra.creaScheda(prestitiView,"PRESTITI");
                 finestra.setVisible(true);
             }
