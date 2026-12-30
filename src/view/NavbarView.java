@@ -19,24 +19,30 @@ public class NavbarView extends JPanel {
 
     public NavbarView() {
         super(new FlowLayout(FlowLayout.LEFT));
-        setBackground(new Color(43, 47, 99));
-
-        JLabel titolo = new JLabel("CineTeca");
-        titolo.setForeground(Color.WHITE);
-        add(titolo);
+        setBackground(ColoriApp.SFONDO);
 
         ButtonGroup gruppo = new ButtonGroup();
         for (JToggleButton bottone : bottoni) {
             gruppo.add(bottone);
             add(bottone);
         }
+        this.catalogoButton.setSelected(true);
     }
 
     private JToggleButton creaBottone(String nome, String comando, int tasto) {
         JToggleButton bottone = new JToggleButton(nome);
         bottone.setActionCommand(comando);
         bottone.setMnemonic(tasto);
-        bottone.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
+        bottone.setBorderPainted(true);
+        bottone.setContentAreaFilled(true);
+        bottone.setOpaque(true);
+        bottone.setBackground(Color.white);
+        bottone.setBorder(
+                BorderFactory.createCompoundBorder(
+                        BorderFactory.createLineBorder(ColoriApp.BORDO, 1, true),
+                        BorderFactory.createEmptyBorder(5, 5, 5, 5)
+                )
+        );
         bottone.setForeground(Color.BLACK);
         return bottone;
     }
