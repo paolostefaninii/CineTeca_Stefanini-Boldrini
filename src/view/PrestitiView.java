@@ -49,7 +49,7 @@ public class PrestitiView extends JPanel {
         add(this.intestazioneView, BorderLayout.NORTH);
         add(this.schede, BorderLayout.CENTER);
         add(pulsanti(), BorderLayout.SOUTH);
-        mostraSocio();
+        mostraCineasta();
     }
 
     private JTabbedPane creaSchede() {

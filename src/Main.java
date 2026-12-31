@@ -1,6 +1,7 @@
-import com.formdev.flatlaf.themes.FlatMacDarkLaf;
 import view.*;
 import com.formdev.flatlaf.themes.FlatMacLightLaf;
+import view.Dialog.AccediDialog;
+
 import javax.swing.*;
 
 public class Main {
@@ -18,8 +19,9 @@ public class Main {
                 finestra.creaScheda(utentiView, "UTENTI");
                 SistemaView sistemaView = new SistemaView();
                 finestra.creaScheda(sistemaView,"SISTEMA");
-                finestra.setVisible(true);
+                //finestra.setVisible(true);
                 finestra.getNavbar().mostraAmministratore();
+                new AccediDialog(null).setVisible(true);
             }
         });
     }

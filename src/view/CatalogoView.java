@@ -2,6 +2,7 @@ package view;
 
 import view.TableModel.FilmTableModel;
 import view.components.Bottone;
+import view.components.Filtro;
 import view.components.IntestazioneView;
 
 import javax.swing.*;
@@ -59,32 +60,21 @@ public class CatalogoView extends JPanel {
 
         this.titoloField = new JTextField(15);
         stilizzaCampo(this.titoloField);
-        aggiungiFiltro(panel, "Titolo", this.titoloField);
-
+        panel.add(new Filtro("Titolo",this.titoloField));
         this.registaField = new JTextField(15);
         stilizzaCampo(this.registaField);
-        aggiungiFiltro(panel, "Regista", this.registaField);
-
+        panel.add(new Filtro("Regista",this.registaField));
         this.genereBox = new JComboBox<>();
         this.genereBox.addItem("Tutti");
-        aggiungiFiltro(panel, "Genere", this.genereBox);
-
+        panel.add(new Filtro("Genere",this.genereBox));
         this.annoField = new JTextField(5);
         stilizzaCampo(this.annoField);
-        aggiungiFiltro(panel, "Anno", this.annoField);
-
+        panel.add(new Filtro("Anno",this.annoField));
         this.bottoneCerca = new Bottone("Cerca",Bottone.Stile.PRIMARIO);
         panel.add(this.bottoneCerca);
 
         panel.setBorder(new EmptyBorder(10, 15, 10, 15));
         return panel;
-    }
-
-    private void aggiungiFiltro(JPanel panel, String testo, JComponent campo) {
-        JLabel label = new JLabel(testo);
-        label.setLabelFor(campo);
-        panel.add(label);
-        panel.add(campo);
     }
 
     private void stilizzaCampo(JTextField campo) {
