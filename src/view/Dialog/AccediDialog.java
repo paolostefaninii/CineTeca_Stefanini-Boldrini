@@ -2,7 +2,7 @@ package view.Dialog;
 
 import view.ColoriApp;
 import view.components.Bottone;
-import view.components.Filtro;
+import view.components.Campo;
 
 import javax.swing.*;
 import javax.swing.border.CompoundBorder;
@@ -63,10 +63,10 @@ public class AccediDialog extends JDialog {
         panel.add(accediLabel);
         this.usernameField = new JTextField(15);
         this.stilizzaCampo(this.usernameField);
-        panel.add(new Filtro("Username: ",this.usernameField));
+        panel.add(new Campo("Username: ",this.usernameField));
         this.passwordField = new JPasswordField(15);
         this.stilizzaCampo(this.passwordField);
-        panel.add(new Filtro("Password: ",this.passwordField));
+        panel.add(new Campo("Password: ",this.passwordField));
         panel.setBorder(new EmptyBorder(10,10,10,10));
         return panel;
     }

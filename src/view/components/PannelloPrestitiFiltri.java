@@ -17,9 +17,9 @@ public class PannelloPrestitiFiltri extends JPanel {
     public PannelloPrestitiFiltri(){
         setLayout(new FlowLayout(FlowLayout.LEFT));
         this.storico = new JComboBox(new Storico[]{Storico.FILM,Storico.SOCIO});
-        this.add(new Filtro("Storico di: ",this.storico));
+        this.add(new Campo("Storico di: ",this.storico));
         this.sceltaStorico = new JComboBox(new String[]{"Tutti"});
-        this.add(new Filtro("Scelta:",this.sceltaStorico));
+        this.add(new Campo("Scelta:",this.sceltaStorico));
         this.mostra = new Bottone("Mostra", Bottone.Stile.PRIMARIO);
         this.add(this.mostra);
     }

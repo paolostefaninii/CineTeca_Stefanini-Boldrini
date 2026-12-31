@@ -2,7 +2,7 @@ package view;
 
 import view.TableModel.FilmTableModel;
 import view.components.Bottone;
-import view.components.Filtro;
+import view.components.Campo;
 import view.components.IntestazioneView;
 
 import javax.swing.*;
@@ -60,16 +60,16 @@ public class CatalogoView extends JPanel {
 
         this.titoloField = new JTextField(15);
         stilizzaCampo(this.titoloField);
-        panel.add(new Filtro("Titolo",this.titoloField));
+        panel.add(new Campo("Titolo:",this.titoloField));
         this.registaField = new JTextField(15);
         stilizzaCampo(this.registaField);
-        panel.add(new Filtro("Regista",this.registaField));
+        panel.add(new Campo("Regista:",this.registaField));
         this.genereBox = new JComboBox<>();
         this.genereBox.addItem("Tutti");
-        panel.add(new Filtro("Genere",this.genereBox));
+        panel.add(new Campo("Genere:",this.genereBox));
         this.annoField = new JTextField(5);
         stilizzaCampo(this.annoField);
-        panel.add(new Filtro("Anno",this.annoField));
+        panel.add(new Campo("Anno:",this.annoField));
         this.bottoneCerca = new Bottone("Cerca",Bottone.Stile.PRIMARIO);
         panel.add(this.bottoneCerca);
 

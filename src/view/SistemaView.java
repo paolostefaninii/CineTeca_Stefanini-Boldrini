@@ -2,6 +2,7 @@ package view;
 
 import org.w3c.dom.Text;
 import view.components.Bottone;
+import view.components.Campo;
 import view.components.IntestazioneView;
 
 import javax.swing.*;
@@ -25,15 +26,14 @@ public class SistemaView extends JPanel {
     }
 
     private JPanel creaCentro() {
-        JPanel modulo = new JPanel(new GridLayout(3, 2, 10, 10));
+        JPanel modulo = new JPanel(new GridLayout(3, 1, 10, 10));
 
         this.maxPrestitiApertiField = new JTextField(8);
         stilizzaCampo(this.maxPrestitiApertiField);
-        aggiungiFiltro(modulo, "Massimo prestiti aperti:", this.maxPrestitiApertiField);
-
+        modulo.add(new Campo("Numero massimo prestiti aperti: ",this.maxPrestitiApertiField));
         this.maxDurataGiorniPrestitoField = new JTextField(8);
         stilizzaCampo(this.maxDurataGiorniPrestitoField);
-        aggiungiFiltro(modulo, "Durata prestito (giorni):", this.maxDurataGiorniPrestitoField);
+        modulo.add(new Campo("Durata Prestito (giorni): ",this.maxDurataGiorniPrestitoField));
         this.salva = new Bottone("Salva", Bottone.Stile.PRIMARIO);
         modulo.add(this.salva);
         JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEFT));
