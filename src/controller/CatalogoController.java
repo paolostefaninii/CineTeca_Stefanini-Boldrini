@@ -1,0 +1,186 @@
+package controller;
+
+import dao.CopiaDAO;
+import dao.FilmDAO;
+import dao.RegistaDAO;
+import model.*;
+import util.DAOFactory;
+import util.RandomCodiceGenerator;
+import view.CatalogoView;
+import view.Dialog.CreaFilmDialog;
+import view.Dialog.RegistaDialog;
+import view.FinestraPrincipaleView;
+
+import javax.swing.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+public class CatalogoController {
+
+    private Controller controller;
+    private FinestraPrincipaleView finestraPrincipaleView;
+    private CatalogoView catalogoView;
+    private FilmDAO filmDAO;
+    private CopiaDAO copiaDAO;
+    private RegistaDAO registaDAO;
+
+    public CatalogoController(Controller controller, FinestraPrincipaleView finestraPrincipaleView, CatalogoView catalogoView){
+        this.controller = controller;
+        this.finestraPrincipaleView = finestraPrincipaleView;
+        this.catalogoView = catalogoView;
+        this.filmDAO = DAOFactory.getInstance().getFilmDAO();
+        this.copiaDAO = DAOFactory.getInstance().getCopiaDAO();
+        this.registaDAO = DAOFactory.getInstance().getRegistaDAO();
+
+        this.catalogoView.addNuovoFilmListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                mostraCreaFilmDialog();
+            }
+        });
+    }
+
+    public void avvia(){
+        this.aggiornaTabella();
+    }
+
+    public void aggiornaTabella() {
+        List<Film> visibili = new ArrayList<>();
+        List<Integer> dvd = new ArrayList<>();
+        List<Integer> bluray = new ArrayList<>();
+        List<Integer> uhd4k = new ArrayList<>();
+
+        for (Film film : filmDAO.findAll()) {
+            if (film.isEliminato()) continue;
+
+            int contaDvd = 0, contaBluray = 0, contaUhd4k = 0;
+            for (Copia copia : copiaDAO.findByFilm(film)) {
+                switch (copia.getSupporto()) {
+                    case DVD -> contaDvd++;
+                    case BLU_RAY -> contaBluray++;
+                    case UDH_4K -> contaUhd4k++;
+                }
+            }
+
+            visibili.add(film);
+            dvd.add(contaDvd);
+            bluray.add(contaBluray);
+            uhd4k.add(contaUhd4k);
+        }
+
+        this.catalogoView.getTabellaFilm().setRighe(visibili, dvd, bluray, uhd4k);
+    }
+
+    private void mostraCreaFilmDialog(){
+        CreaFilmDialog creaFilmDialog = new CreaFilmDialog(finestraPrincipaleView);
+        creaFilmDialog.addSalvaButtonListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                creaFilm(creaFilmDialog);
+            }
+        });
+        creaFilmDialog.setRegistaBoxValue(registaDAO.findAll());
+        creaFilmDialog.addNuovoRegistaButtonListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                mostraCreaRegistaDialog(creaFilmDialog);
+                creaFilmDialog.setRegistaBoxValue(registaDAO.findAll());
+            }
+        });
+        creaFilmDialog.setVisible(true);
+        aggiornaTabella();
+    }
+
+    private void creaFilm(CreaFilmDialog creaFilmDialog) {
+        String titolo = creaFilmDialog.getTitolo().trim();
+        Regista regista = creaFilmDialog.getRegista();
+        String anno = creaFilmDialog.getAnno().trim();
+        String durata = creaFilmDialog.getDurata().trim();
+        Genere genere = creaFilmDialog.getGenere();
+        ClassificazionePerEta classificazionePerEta = creaFilmDialog.getEta();
+        String trama = creaFilmDialog.getTrama().trim().replace("\n", " ");
+
+        if (titolo.isEmpty() || anno.isEmpty() || durata.isEmpty() || trama.isEmpty()
+                || regista == null || genere == null || classificazionePerEta == null) {
+            JOptionPane.showMessageDialog(creaFilmDialog, "Compilare tutti i campi", "Errore", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        if (titolo.contains(";") || trama.contains(";")) {
+            JOptionPane.showMessageDialog(creaFilmDialog, "Il carattere ; non è ammesso", "Errore", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        int annoNumero;
+        int durataNumero;
+        try {
+            annoNumero = Integer.parseInt(anno);
+            durataNumero = Integer.parseInt(durata);
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(creaFilmDialog, "Anno e durata devono essere numeri", "Errore", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        if (annoNumero < 1900 || annoNumero > LocalDate.now().getYear()) {
+            JOptionPane.showMessageDialog(creaFilmDialog, "Anno non valido", "Errore", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        if (durataNumero <= 0) {
+            JOptionPane.showMessageDialog(creaFilmDialog, "La durata deve essere maggiore di zero", "Errore", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        this.filmDAO.insert(new Film(RandomCodiceGenerator.creaCodice("F"), titolo, annoNumero, durataNumero,
+                genere, regista, trama, classificazionePerEta, false));
+        creaFilmDialog.dispose();
+    }
+
+    private void mostraCreaRegistaDialog(JDialog creaFilmDialog){
+        RegistaDialog registaDialog = new RegistaDialog(creaFilmDialog);
+        registaDialog.addAggiungiRegistaListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                aggiungiRegista(registaDialog);
+            }
+        });
+        registaDialog.setVisible(true);
+    }
+
+    private void aggiungiRegista(RegistaDialog dialog){
+        String nome = dialog.getNome().trim();
+        String cognome = dialog.getCognome().trim();
+        Nazionalita nazionalita = dialog.getNazionalita();
+        String annoNascita = dialog.getAnno().trim();
+
+        if (nome.isEmpty()||cognome.isEmpty()||nazionalita==null||annoNascita.isEmpty()){
+            JOptionPane.showMessageDialog(dialog, "Compilare tutti i campi", "Errore", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        if (nome.contains(";")||cognome.contains(";")){
+            JOptionPane.showMessageDialog(dialog, "Il carattere ; non è ammesso", "Errore", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        int annoNumero;
+        try{
+            annoNumero = Integer.parseInt(annoNascita);
+        }catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(dialog, "Anno e durata devono essere numeri", "Errore", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        if (annoNumero > LocalDate.now().getYear()) {
+            JOptionPane.showMessageDialog(dialog, "Anno non valido", "Errore", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        this.registaDAO.insert(new Regista(RandomCodiceGenerator.creaCodice("R"),nome,cognome,nazionalita,annoNumero));
+        dialog.dispose();
+
+    }
+}

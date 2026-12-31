@@ -1,7 +1,6 @@
 import controller.Controller;
-import view.*;
 import com.formdev.flatlaf.themes.FlatMacLightLaf;
-import view.Dialog.PrimoAvvioDialog;
+import view.Dialog.RegistaDialog;
 
 import javax.swing.*;
 

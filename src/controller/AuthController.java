@@ -9,6 +9,7 @@ import util.DAOFactory;
 import util.HashUtil;
 import util.RandomCodiceGenerator;
 import util.Sessione;
+import view.CatalogoView;
 import view.Dialog.AccediDialog;
 import view.Dialog.PrimoAvvioDialog;
 import view.Dialog.RegistrazioneDialog;
@@ -23,14 +24,23 @@ import java.util.ArrayList;
 public class AuthController {
     private Controller controller;
     private FinestraPrincipaleView finestraPrincipaleView;
+    private CatalogoView catalogoView;
     private UtenteDAO utenteDAO;
     private SocioDAO socioDAO;
 
-    public AuthController(Controller controller,FinestraPrincipaleView finestraPrincipaleView){
+    public AuthController(Controller controller,FinestraPrincipaleView finestraPrincipaleView, CatalogoView catalogoView){
         this.controller = controller;
         this.finestraPrincipaleView = finestraPrincipaleView;
         this.utenteDAO = DAOFactory.getInstance().getUtenteDAO();
         this.socioDAO = DAOFactory.getInstance().getSocioDAO();
+        this.catalogoView = catalogoView;
+
+        this.catalogoView.addAccediListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                mostraLogin();
+            }
+        });
     }
 
     public void avvia(){
@@ -64,7 +74,7 @@ public class AuthController {
         campi.add(username);
         campi.add(password);
         campi.add(confermaPassword);
-        if (!campiValidi(dialog,campi)) return;
+        if (!controller.campiValidi(dialog, campi)) return;
         if (!password.equals(confermaPassword)){
             JOptionPane.showMessageDialog(dialog,"Le password non combaciano","Errore",JOptionPane.ERROR_MESSAGE);
             return;
@@ -133,7 +143,7 @@ public class AuthController {
         campi.add(username);
         campi.add(password);
         campi.add(confermaPassword);
-        if (!campiValidi(dialog,campi)) return;
+        if (!controller.campiValidi(dialog,campi)) return;
         if (!password.equals(confermaPassword)){
             JOptionPane.showMessageDialog(dialog,"Le password non combaciano","Errore",JOptionPane.ERROR_MESSAGE);
             return;
@@ -153,18 +163,5 @@ public class AuthController {
         controller.utenteCambiato();
     }
 
-    private boolean campiValidi(JDialog dialog, ArrayList<String> campi){
-        for (String campo: campi){
-            if (campi.isEmpty()){
-                JOptionPane.showMessageDialog(dialog,"Compilare tutti i campi","Errore",JOptionPane.ERROR_MESSAGE);
-                return false;
-            }
-            if (campo.contains(";")) {
-                JOptionPane.showMessageDialog(dialog, "Il carattere ; non è ammesso", "Errore", JOptionPane.ERROR_MESSAGE);
-                return false;
-            }
 
-        }
-        return true;
-    }
 }

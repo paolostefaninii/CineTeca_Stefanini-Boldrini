@@ -81,12 +81,6 @@ public class Regista {
 
     @Override
     public String toString() {
-        return "Regista{" +
-                "codice='" + codice + '\'' +
-                ", nome='" + nome + '\'' +
-                ", cognome='" + cognome + '\'' +
-                ", nazionalita=" + nazionalita +
-                ", annoNascita=" + annoNascita +
-                '}';
+        return getNome() + " " + getCognome();
     }
 }

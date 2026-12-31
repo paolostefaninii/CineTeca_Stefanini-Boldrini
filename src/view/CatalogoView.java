@@ -4,6 +4,7 @@ import view.TableModel.FilmTableModel;
 import view.components.Bottone;
 import view.components.Campo;
 import view.components.IntestazioneView;
+import view.components.NavbarView;
 
 import javax.swing.*;
 import javax.swing.border.CompoundBorder;
@@ -186,4 +187,8 @@ public class CatalogoView extends JPanel {
     public void addCopieListener(ActionListener l) { copie.addActionListener(l); }
     public void addModificaListener(ActionListener l) { modifica.addActionListener(l); }
     public void addNuovoFilmListener(ActionListener l) { nuovoFilm.addActionListener(l); }
+
+    public FilmTableModel getTabellaFilm() {
+        return tabellaFilm;
+    }
 }
