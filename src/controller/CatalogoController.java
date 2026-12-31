@@ -9,6 +9,7 @@ import util.RandomCodiceGenerator;
 import view.CatalogoView;
 import view.Dialog.CreaFilmDialog;
 import view.Dialog.RegistaDialog;
+import view.Dialog.SchedaFilmDialog;
 import view.FinestraPrincipaleView;
 
 import javax.swing.*;
@@ -34,7 +35,13 @@ public class CatalogoController {
         this.filmDAO = DAOFactory.getInstance().getFilmDAO();
         this.copiaDAO = DAOFactory.getInstance().getCopiaDAO();
         this.registaDAO = DAOFactory.getInstance().getRegistaDAO();
-
+        this.aggiornaTabella();
+        this.catalogoView.addMostraSchedaListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                mostraSchedaFilm();
+            }
+        });
         this.catalogoView.addNuovoFilmListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -43,8 +50,12 @@ public class CatalogoController {
         });
     }
 
-    public void avvia(){
-        this.aggiornaTabella();
+    private void mostraSchedaFilm(){
+        int riga = this.catalogoView.getTabella().getSelectedRow();
+        if (riga<0) return;
+        Film film = this.catalogoView.getTabellaModel().getFilmPerRiga(riga);
+        SchedaFilmDialog schedaFilmDialog = new SchedaFilmDialog(this.finestraPrincipaleView,film);
+        schedaFilmDialog.setVisible(true);
     }
 
     public void aggiornaTabella() {
@@ -71,7 +82,7 @@ public class CatalogoController {
             uhd4k.add(contaUhd4k);
         }
 
-        this.catalogoView.getTabellaFilm().setRighe(visibili, dvd, bluray, uhd4k);
+        this.catalogoView.getTabellaModel().setRighe(visibili, dvd, bluray, uhd4k);
     }
 
     private void mostraCreaFilmDialog(){

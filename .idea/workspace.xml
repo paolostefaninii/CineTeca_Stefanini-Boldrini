@@ -4,17 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a46990be-f17c-46d2-b4ca-256c2002dd19" name="Changes" comment="Creata la gestione dei login, registrazione e primo avvio">
-      <change afterPath="$PROJECT_DIR$/src/controller/CatalogoController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/view/Dialog/CreaFilmDialog.java" afterDir="false" />
+    <list default="true" id="a46990be-f17c-46d2-b4ca-256c2002dd19" name="Changes" comment="Create funzionalità nuovo film e nuovo regista">
+      <change afterPath="$PROJECT_DIR$/src/view/Dialog/SchedaFilmDialog.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/controller/AuthController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/controller/AuthController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/controller/CatalogoController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/controller/CatalogoController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/controller/Controller.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/controller/Controller.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/model/Regista.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/model/Regista.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/view/CatalogoView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/view/CatalogoView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/view/Dialog/FilmDialog.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/view/Dialog/RegistaDialog.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/view/Dialog/RegistaDialog.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/view/TableModel/FilmTableModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/view/TableModel/FilmTableModel.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -35,60 +31,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.000003506074395" />
-      <entry key="S5" value="1.0099339916405583" />
-      <entry key="S10" value="1.143151995403717" />
-      <entry key="S30" value="2.1327226531939925" />
-      <entry key="S60" value="3.5796749624187236" />
-      <entry key="M2" value="7.201992550854946" />
-      <entry key="M5" value="28.32583673889861" />
-      <entry key="M10" value="76.93089497842212" />
-      <entry key="M15" value="125.71244349226286" />
-      <entry key="M30" value="257.196167344002" />
-      <entry key="H1" value="499.8293740970806" />
-      <entry key="H2" value="945.4710350937738" />
-      <entry key="H4" value="1705.961025483343" />
-      <entry key="D1" value="4536.198826396424" />
-      <entry key="W1" value="5878.753435365545" />
+      <entry key="MS500" value="1.000000000831249" />
+      <entry key="S2" value="1.0054206514969373" />
+      <entry key="S5" value="1.1427997433536374" />
+      <entry key="S10" value="1.4903465206704376" />
+      <entry key="S30" value="2.6888567769600953" />
+      <entry key="S60" value="6.896944622311624" />
+      <entry key="M2" value="18.545052363532935" />
+      <entry key="M5" value="46.13740737208666" />
+      <entry key="M10" value="86.82747712154902" />
+      <entry key="M15" value="130.09476996227585" />
+      <entry key="M30" value="258.0581167195058" />
+      <entry key="H1" value="501.59475722339994" />
+      <entry key="H2" value="951.0500350206513" />
+      <entry key="H4" value="1719.1848172474356" />
+      <entry key="D1" value="4590.868136191113" />
+      <entry key="W1" value="5960.573861108782" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="2.463511295604344E-296" />
-      <entry key="MS500" value="7.556532732324427E-60" />
-      <entry key="S2" value="1.8350570294574724E-15" />
-      <entry key="S5" value="2.0563694263650942E-6" />
-      <entry key="S10" value="0.002626320014185495" />
-      <entry key="S30" value="0.3663173040339033" />
-      <entry key="S60" value="1.6999478179582634" />
-      <entry key="M2" value="6.321482451262204" />
-      <entry key="M5" value="27.617735877042158" />
-      <entry key="M10" value="66.8521135578739" />
-      <entry key="M15" value="103.77166738999365" />
-      <entry key="M30" value="200.68487906376714" />
-      <entry key="H1" value="371.2059800298612" />
-      <entry key="H2" value="660.465761035978" />
-      <entry key="H4" value="1121.6060070254487" />
-      <entry key="D1" value="2783.0536047645155" />
-      <entry key="W1" value="3553.8051949228025" />
+      <entry key="MS100" value="1.2524438636441692E-18" />
+      <entry key="MS500" value="2.950134094490406E-4" />
+      <entry key="S2" value="0.2092433263233749" />
+      <entry key="S5" value="0.9436632224332746" />
+      <entry key="S10" value="1.8033515617108618" />
+      <entry key="S30" value="3.727194128943456" />
+      <entry key="S60" value="6.663773186007396" />
+      <entry key="M2" value="12.539339332654379" />
+      <entry key="M5" value="25.885451162333787" />
+      <entry key="M10" value="52.10544390982795" />
+      <entry key="M15" value="82.86702412925086" />
+      <entry key="M30" value="175.7460074919223" />
+      <entry key="H1" value="347.59952961703084" />
+      <entry key="H2" value="642.0105509880359" />
+      <entry key="H4" value="1110.9503317362514" />
+      <entry key="D1" value="2800.6790355385997" />
+      <entry key="W1" value="3588.079883957993" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.01640182318161042" />
-      <entry key="MS500" value="0.4395197804558935" />
-      <entry key="S2" value="0.8142279767016769" />
-      <entry key="S5" value="0.9299852737706616" />
-      <entry key="S10" value="1.0979207574876588" />
-      <entry key="S30" value="2.4642977945241094" />
-      <entry key="S60" value="5.24121791849623" />
-      <entry key="M2" value="13.462087343133364" />
-      <entry key="M5" value="55.82881910204917" />
-      <entry key="M10" value="143.63417442157376" />
-      <entry key="M15" value="229.3259536501219" />
-      <entry key="M30" value="457.72378576790805" />
-      <entry key="H1" value="870.886583376952" />
-      <entry key="H2" value="1605.8020891258357" />
-      <entry key="H4" value="2827.4501543614083" />
-      <entry key="D1" value="7319.202440874882" />
-      <entry key="W1" value="9432.549454690057" />
+      <entry key="MS100" value="0.007442484359718262" />
+      <entry key="MS500" value="0.3753117696211078" />
+      <entry key="S2" value="0.9198598347180712" />
+      <entry key="S5" value="1.8375102675680937" />
+      <entry key="S10" value="3.0846934742114653" />
+      <entry key="S30" value="6.271882981171252" />
+      <entry key="S60" value="13.412455607797055" />
+      <entry key="M2" value="30.91732140330044" />
+      <entry key="M5" value="71.87353900963679" />
+      <entry key="M10" value="138.79170046838152" />
+      <entry key="M15" value="212.81779957803758" />
+      <entry key="M30" value="433.65716195811666" />
+      <entry key="H1" value="849.0503875778936" />
+      <entry key="H2" value="1592.9274086344801" />
+      <entry key="H4" value="2830.018330021313" />
+      <entry key="D1" value="7391.4967098722755" />
+      <entry key="W1" value="9548.644459385354" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -166,6 +162,7 @@
     <MESSAGE value="Creato PrimoAvvioDialog" />
     <MESSAGE value="Aggiunto bottone registi in catalogo view" />
     <MESSAGE value="Creata la gestione dei login, registrazione e primo avvio" />
-    <option name="LAST_COMMIT_MESSAGE" value="Creata la gestione dei login, registrazione e primo avvio" />
+    <MESSAGE value="Create funzionalità nuovo film e nuovo regista" />
+    <option name="LAST_COMMIT_MESSAGE" value="Create funzionalità nuovo film e nuovo regista" />
   </component>
 </project>

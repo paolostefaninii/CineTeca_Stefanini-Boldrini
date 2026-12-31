@@ -1,10 +1,10 @@
 package view;
 
+import model.Genere;
 import view.TableModel.FilmTableModel;
 import view.components.Bottone;
 import view.components.Campo;
 import view.components.IntestazioneView;
-import view.components.NavbarView;
 
 import javax.swing.*;
 import javax.swing.border.CompoundBorder;
@@ -23,7 +23,7 @@ public class CatalogoView extends JPanel {
 
     private JTextField titoloField;
     private JTextField registaField;
-    private JComboBox<String> genereBox;
+    private JComboBox genereBox;
     private JTextField annoField;
     private JButton bottoneCerca;
 
@@ -65,8 +65,7 @@ public class CatalogoView extends JPanel {
         panel.add(new Campo("Titolo:",this.titoloField));
         this.registaField = new JTextField(15);
         panel.add(new Campo("Regista:",this.registaField));
-        this.genereBox = new JComboBox<>();
-        this.genereBox.addItem("Tutti");
+        this.genereBox = new JComboBox<>(Genere.values());
         panel.add(new Campo("Genere:",this.genereBox));
         this.annoField = new JTextField(5);
         panel.add(new Campo("Anno:",this.annoField));
@@ -188,7 +187,12 @@ public class CatalogoView extends JPanel {
     public void addModificaListener(ActionListener l) { modifica.addActionListener(l); }
     public void addNuovoFilmListener(ActionListener l) { nuovoFilm.addActionListener(l); }
 
-    public FilmTableModel getTabellaFilm() {
-        return tabellaFilm;
+    public FilmTableModel getTabellaModel() {
+        return this.tabellaFilm;
     }
+
+    public JTable getTabella(){
+        return this.tabellaCatalogo;
+    }
+
 }

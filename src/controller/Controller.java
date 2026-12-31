@@ -29,7 +29,6 @@ public class Controller {
         mostraPagina(FinestraPrincipaleView.Pagine.CATALOGO.toString());
         finestraPrincipaleView.setVisible(true);
         authController.avvia();
-        catalogoController.avvia();
     }
 
     public void mostraPagina(String nome){

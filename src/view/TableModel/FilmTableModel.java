@@ -74,4 +74,8 @@ public class FilmTableModel extends AbstractTableModel {
             default: return null;
         }
     }
+
+    public Film getFilmPerRiga(int riga){
+        return this.righe.get(riga);
+    }
 }
