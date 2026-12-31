@@ -4,9 +4,18 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a46990be-f17c-46d2-b4ca-256c2002dd19" name="Changes" comment="Creato PrimoAvvioDialog">
+    <list default="true" id="a46990be-f17c-46d2-b4ca-256c2002dd19" name="Changes" comment="Aggiunto bottone registi in catalogo view">
+      <change afterPath="$PROJECT_DIR$/src/controller/AuthController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/controller/Controller.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/config/config.properties" beforeDir="false" afterPath="$PROJECT_DIR$/config/config.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/util/Config.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/util/Config.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/util/RandomCodiceGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/util/RandomCodiceGenerator.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/view/CatalogoView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/view/CatalogoView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/view/Dialog/PrimoAvvioDialog.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/view/Dialog/PrimoAvvioDialog.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/view/FinestraPrincipaleView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/view/FinestraPrincipaleView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/view/components/NavbarView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/view/components/NavbarView.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,61 +35,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="6.181019675063771E-253" />
-      <entry key="MS500" value="4.2625284182624205E-51" />
-      <entry key="S2" value="5.623285663375045E-13" />
-      <entry key="S5" value="2.9355857610824705E-5" />
-      <entry key="S10" value="0.013381247679779185" />
-      <entry key="S30" value="1.2069639129862197" />
-      <entry key="S60" value="5.504023060322126" />
-      <entry key="M2" value="18.442578731238417" />
-      <entry key="M5" value="60.20821322049863" />
-      <entry key="M10" value="125.06456748531403" />
-      <entry key="M15" value="185.74982823297262" />
-      <entry key="M30" value="326.41959877734587" />
-      <entry key="H1" value="508.26113399724795" />
-      <entry key="H2" value="834.9552075603207" />
-      <entry key="H4" value="1463.3113085592522" />
-      <entry key="D1" value="3714.39634127538" />
-      <entry key="W1" value="4701.28337330502" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="2.0217254626679855E-117" />
+      <entry key="S2" value="6.705490402000988E-30" />
+      <entry key="S5" value="2.140780884012857E-12" />
+      <entry key="S10" value="1.4631478444912843E-6" />
+      <entry key="S30" value="0.011545568136305275" />
+      <entry key="S60" value="0.12265725287775583" />
+      <entry key="M2" value="0.6374380196951984" />
+      <entry key="M5" value="8.258459456201527" />
+      <entry key="M10" value="41.96256001335326" />
+      <entry key="M15" value="89.1090087626159" />
+      <entry key="M30" value="247.06734604637347" />
+      <entry key="H1" value="513.8118050145829" />
+      <entry key="H2" value="924.1163946846991" />
+      <entry key="H4" value="1611.8979631789146" />
+      <entry key="D1" value="4064.435492170355" />
+      <entry key="W1" value="5167.623869811171" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000000000009157" />
-      <entry key="S5" value="1.0000236804516118" />
-      <entry key="S10" value="1.0092025691273787" />
-      <entry key="S30" value="1.6323946725078136" />
-      <entry key="S60" value="3.64819508929382" />
-      <entry key="M2" value="10.8386019180459" />
-      <entry key="M5" value="39.000453364309784" />
-      <entry key="M10" value="82.394980007329" />
-      <entry key="M15" value="121.34067351970147" />
-      <entry key="M30" value="209.1590411812881" />
-      <entry key="H1" value="314.84895670892354" />
-      <entry key="H2" value="492.54755235870743" />
-      <entry key="H4" value="846.186939369097" />
-      <entry key="D1" value="2144.9588397912744" />
-      <entry key="W1" value="2704.5443191239183" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000000035317365" />
+      <entry key="S10" value="1.0000838814780977" />
+      <entry key="S30" value="1.0696641275153995" />
+      <entry key="S60" value="1.389957885497279" />
+      <entry key="M2" value="2.186294326988851" />
+      <entry key="M5" value="9.062782472090458" />
+      <entry key="M10" value="35.950760711783325" />
+      <entry key="M15" value="70.51773540831637" />
+      <entry key="M30" value="177.2710705900608" />
+      <entry key="H1" value="345.6186118656542" />
+      <entry key="H2" value="585.5724237693059" />
+      <entry key="H4" value="979.7511571358925" />
+      <entry key="D1" value="2397.491728977034" />
+      <entry key="W1" value="3024.709741210565" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.0278576483655475E-5" />
-      <entry key="MS500" value="0.10055104636773947" />
-      <entry key="S2" value="0.5631144198405483" />
-      <entry key="S5" value="0.794808917026356" />
-      <entry key="S10" value="0.9122132713566952" />
-      <entry key="S30" value="2.749422368756928" />
-      <entry key="S60" value="9.02703892999675" />
-      <entry key="M2" value="29.11191411073976" />
-      <entry key="M5" value="99.00938694704627" />
-      <entry key="M10" value="207.26801707114478" />
-      <entry key="M15" value="306.908795160145" />
-      <entry key="M30" value="535.4262976683522" />
-      <entry key="H1" value="822.994365743414" />
-      <entry key="H2" value="1327.4069918069645" />
-      <entry key="H4" value="2309.410764548925" />
-      <entry key="D1" value="5859.316386931203" />
-      <entry key="W1" value="7405.820663982114" />
+      <entry key="MS100" value="6.874282037778352E-11" />
+      <entry key="MS500" value="0.00927780989119852" />
+      <entry key="S2" value="0.3103568728815281" />
+      <entry key="S5" value="0.6262454003447313" />
+      <entry key="S10" value="0.7914365423775074" />
+      <entry key="S30" value="1.0044436328215804" />
+      <entry key="S60" value="1.4689256412643537" />
+      <entry key="M2" value="2.794177649995519" />
+      <entry key="M5" value="17.272804296182414" />
+      <entry key="M10" value="77.81602625686264" />
+      <entry key="M15" value="159.50032662619537" />
+      <entry key="M30" value="424.1842266751673" />
+      <entry key="H1" value="859.2848037501466" />
+      <entry key="H2" value="1509.566105284048" />
+      <entry key="H4" value="2591.5446739649283" />
+      <entry key="D1" value="6461.883556741737" />
+      <entry key="W1" value="8192.325711433954" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -98,28 +107,35 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.FinestraPrincipaleView.executor&quot;: &quot;Run&quot;,
-    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/paolo-stefanini/Documenti/GitHub/CineTeca_Stefanini-Boldrini&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.lookFeel&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.FinestraPrincipaleView.executor": "Run",
+    "Application.Main.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/home/paolo-stefanini/Documenti/GitHub/CineTeca_Stefanini-Boldrini",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "preferences.lookFeel"
   }
-}</component>
+}]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$" />
+    </key>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -149,6 +165,7 @@
     <MESSAGE value="Creato AccediDialog e creata classe Filtro per ottimizzazione" />
     <MESSAGE value="Creato RegistrazioneDialogr" />
     <MESSAGE value="Creato PrimoAvvioDialog" />
-    <option name="LAST_COMMIT_MESSAGE" value="Creato PrimoAvvioDialog" />
+    <MESSAGE value="Aggiunto bottone registi in catalogo view" />
+    <option name="LAST_COMMIT_MESSAGE" value="Aggiunto bottone registi in catalogo view" />
   </component>
 </project>

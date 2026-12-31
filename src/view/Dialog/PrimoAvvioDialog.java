@@ -26,7 +26,7 @@ public class PrimoAvvioDialog extends JDialog {
         this.add(this.creaCentro(),BorderLayout.CENTER);
         this.add(this.creaPulsanti(),BorderLayout.SOUTH);
         this.getRootPane().setDefaultButton(this.creaAccountButton);
-        this.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+            this.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         this.pack();
         this.setLocationRelativeTo(finestra);
     }

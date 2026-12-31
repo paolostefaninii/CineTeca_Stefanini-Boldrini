@@ -10,6 +10,6 @@ public class RandomCodiceGenerator {
     private RandomCodiceGenerator(){};
 
     public static String creaCodice(String prefisso){
-        return prefisso+"-"+ UUID.randomUUID().toString();
+        return prefisso+"-"+ UUID.randomUUID().toString().substring(0,8);
     }
 }

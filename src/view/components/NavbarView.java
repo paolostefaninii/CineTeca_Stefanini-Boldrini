@@ -1,6 +1,7 @@
 package view.components;
 
 import view.ColoriApp;
+import view.FinestraPrincipaleView;
 
 import javax.swing.*;
 import java.awt.*;
@@ -8,11 +9,14 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 
 public class NavbarView extends JPanel {
-    private JToggleButton catalogoButton = creaBottone("Catalogo", "CATALOGO", KeyEvent.VK_C);
-    private JToggleButton prestitiButton = creaBottone("Prestiti", "PRESTITI", KeyEvent.VK_P);
-    private JToggleButton utentiButton = creaBottone("Utenti", "UTENTI", KeyEvent.VK_U);
-    private JToggleButton sistemaButton = creaBottone("Sistema", "SISTEMA", KeyEvent.VK_S);
-    private JToggleButton accountButton = creaBottone("Account", "ACCOUNT", KeyEvent.VK_A);
+
+
+
+    private JToggleButton catalogoButton = creaBottone("Catalogo", FinestraPrincipaleView.Pagine.CATALOGO.toString(), KeyEvent.VK_C);
+    private JToggleButton prestitiButton = creaBottone("Prestiti", FinestraPrincipaleView.Pagine.PRESTITI.toString(), KeyEvent.VK_P);
+    private JToggleButton utentiButton = creaBottone("Utenti", FinestraPrincipaleView.Pagine.UTENTI.toString(), KeyEvent.VK_U);
+    private JToggleButton sistemaButton = creaBottone("Sistema", FinestraPrincipaleView.Pagine.SISTEMA.toString(),KeyEvent.VK_S);
+    private JToggleButton accountButton = creaBottone("Account", FinestraPrincipaleView.Pagine.ACCOUNT.toString(), KeyEvent.VK_A);
 
     private JToggleButton[] bottoni = {
             catalogoButton, prestitiButton, utentiButton, sistemaButton, accountButton
@@ -28,6 +32,7 @@ public class NavbarView extends JPanel {
             add(bottone);
         }
         this.catalogoButton.setSelected(true);
+        this.mostraOspite();
     }
 
     private JToggleButton creaBottone(String nome, String comando, int tasto) {

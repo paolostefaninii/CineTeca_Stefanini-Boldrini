@@ -9,6 +9,14 @@ import java.awt.event.ActionListener;
 
 public class FinestraPrincipaleView extends JFrame {
 
+     public static enum Pagine {
+        CATALOGO,
+        PRESTITI,
+        UTENTI,
+        SISTEMA,
+        ACCOUNT
+    }
+
     private NavbarView navbar;
     private CardLayout schede;
     private JPanel centro;

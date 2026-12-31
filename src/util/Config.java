@@ -12,7 +12,7 @@ public class Config {
     private Config(){}
 
     static {
-        try (InputStream in = new FileInputStream("config.properties")) {
+        try (InputStream in = new FileInputStream("config/config.properties")) {
             properties.load(in);
         } catch (IOException e) {
             e.printStackTrace();

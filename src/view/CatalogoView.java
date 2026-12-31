@@ -54,6 +54,7 @@ public class CatalogoView extends JPanel {
         add(this.intestazioneView, BorderLayout.NORTH);
         add(this.centro, BorderLayout.CENTER);
         add(this.pulsanti(),BorderLayout.SOUTH);
+        this.mostraPulsantiOspite();
     }
 
     private JPanel sezioneFiltri() {
@@ -143,7 +144,6 @@ public class CatalogoView extends JPanel {
             }
         });
         bottoniPerFilmSelezionato(false);
-        mostraPulsantiCineasta();
         panel.add(bottoniPanel,BorderLayout.EAST);
         panel.setBorder(new CompoundBorder(
                 BorderFactory.createMatteBorder(3, 0, 0, 0, ColoriApp.SFONDO),
