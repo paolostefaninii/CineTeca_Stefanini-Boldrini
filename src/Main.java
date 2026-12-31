@@ -1,5 +1,6 @@
 import view.*;
 import com.formdev.flatlaf.themes.FlatMacLightLaf;
+import view.Dialog.PrimoAvvioDialog;
 
 import javax.swing.*;
 
@@ -20,7 +21,6 @@ public class Main {
                 finestra.creaScheda(sistemaView,"SISTEMA");
                 finestra.setVisible(true);
                 finestra.getNavbar().mostraAmministratore();
-
             }
         });
     }

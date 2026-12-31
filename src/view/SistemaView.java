@@ -29,10 +29,8 @@ public class SistemaView extends JPanel {
         JPanel modulo = new JPanel(new GridLayout(3, 1, 10, 10));
 
         this.maxPrestitiApertiField = new JTextField(8);
-        stilizzaCampo(this.maxPrestitiApertiField);
         modulo.add(new Campo("Numero massimo prestiti aperti: ",this.maxPrestitiApertiField));
         this.maxDurataGiorniPrestitoField = new JTextField(8);
-        stilizzaCampo(this.maxDurataGiorniPrestitoField);
         modulo.add(new Campo("Durata Prestito (giorni): ",this.maxDurataGiorniPrestitoField));
         this.salva = new Bottone("Salva", Bottone.Stile.PRIMARIO);
         modulo.add(this.salva);
@@ -49,14 +47,6 @@ public class SistemaView extends JPanel {
         panel.add(campo);
     }
 
-    private void stilizzaCampo(JTextField campo) {
-        campo.setBorder(
-                BorderFactory.createCompoundBorder(
-                        BorderFactory.createLineBorder(ColoriApp.BORDO, 1, true),
-                        new EmptyBorder(5, 6, 5, 6)
-                )
-        );
-    }
 
     public void setMaxPrestitiApertiFieldText(String text){
         this.maxDurataGiorniPrestitoField.setText(text);

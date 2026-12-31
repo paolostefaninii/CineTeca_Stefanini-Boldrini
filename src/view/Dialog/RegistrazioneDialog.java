@@ -44,44 +44,28 @@ public class RegistrazioneDialog extends JDialog {
         panel.add(label);
 
         this.nomeField = new JTextField(15);
-        this.stilizzaCampo(this.nomeField);
         panel.add(new Campo("Nome:",this.nomeField));
 
         this.cognomeField = new JTextField(15);
-        this.stilizzaCampo(this.cognomeField);
         panel.add(new Campo("Cognome: ",this.cognomeField));
 
         this.emailField = new JTextField(15);
-        this.stilizzaCampo(this.emailField);
         panel.add(new Campo("Email: ",this.emailField));
 
         this.telefonoField = new JTextField(15);
-        this.stilizzaCampo(this.telefonoField);
         panel.add(new Campo("Telefono: ",this.telefonoField));
 
         this.usernameField = new JTextField(15);
-        this.stilizzaCampo(this.usernameField);
         panel.add(new Campo("Username: ",this.usernameField));
 
         this.passwordField = new JPasswordField(15);
-        this.stilizzaCampo(this.passwordField);
         panel.add(new Campo("Password: ",this.passwordField));
 
         this.confermaPasswordField = new JPasswordField(15);
-        this.stilizzaCampo(this.confermaPasswordField);
         panel.add(new Campo("Conferma Password: ",this.confermaPasswordField));
 
         panel.setBorder(new EmptyBorder(10,10,10,10));
         return panel;
-    }
-
-    private void stilizzaCampo(JComponent campo) {
-        campo.setBorder(
-                BorderFactory.createCompoundBorder(
-                        BorderFactory.createLineBorder(ColoriApp.BORDO, 1, true),
-                        new EmptyBorder(5, 6, 5, 6)
-                )
-        );
     }
 
     private JPanel creaPulsanti(){

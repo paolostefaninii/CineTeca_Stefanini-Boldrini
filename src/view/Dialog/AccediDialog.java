@@ -62,22 +62,11 @@ public class AccediDialog extends JDialog {
         accediLabel.setFont(accediLabel.getFont().deriveFont(Font.BOLD,25f));
         panel.add(accediLabel);
         this.usernameField = new JTextField(15);
-        this.stilizzaCampo(this.usernameField);
         panel.add(new Campo("Username: ",this.usernameField));
         this.passwordField = new JPasswordField(15);
-        this.stilizzaCampo(this.passwordField);
         panel.add(new Campo("Password: ",this.passwordField));
         panel.setBorder(new EmptyBorder(10,10,10,10));
         return panel;
-    }
-
-    private void stilizzaCampo(JComponent campo) {
-        campo.setBorder(
-                BorderFactory.createCompoundBorder(
-                        BorderFactory.createLineBorder(ColoriApp.BORDO, 1, true),
-                        new EmptyBorder(5, 6, 5, 6)
-                )
-        );
     }
 
     public String getUsernameFieldText(){

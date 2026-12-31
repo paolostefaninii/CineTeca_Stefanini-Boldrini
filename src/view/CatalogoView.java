@@ -59,31 +59,19 @@ public class CatalogoView extends JPanel {
         JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEFT));
 
         this.titoloField = new JTextField(15);
-        stilizzaCampo(this.titoloField);
         panel.add(new Campo("Titolo:",this.titoloField));
         this.registaField = new JTextField(15);
-        stilizzaCampo(this.registaField);
         panel.add(new Campo("Regista:",this.registaField));
         this.genereBox = new JComboBox<>();
         this.genereBox.addItem("Tutti");
         panel.add(new Campo("Genere:",this.genereBox));
         this.annoField = new JTextField(5);
-        stilizzaCampo(this.annoField);
         panel.add(new Campo("Anno:",this.annoField));
         this.bottoneCerca = new Bottone("Cerca",Bottone.Stile.PRIMARIO);
         panel.add(this.bottoneCerca);
 
         panel.setBorder(new EmptyBorder(10, 15, 10, 15));
         return panel;
-    }
-
-    private void stilizzaCampo(JTextField campo) {
-        campo.setBorder(
-                BorderFactory.createCompoundBorder(
-                        BorderFactory.createLineBorder(ColoriApp.BORDO, 1, true),
-                        new EmptyBorder(5, 6, 5, 6)
-                )
-        );
     }
 
     private JScrollPane creaTabella() {
