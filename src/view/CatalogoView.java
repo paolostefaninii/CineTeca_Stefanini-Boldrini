@@ -37,6 +37,7 @@ public class CatalogoView extends JPanel {
     private JButton richiediPrestito;
     private JButton esportaCSV;
     private JButton elimina;
+    private JButton registi;
     private JButton copie;
     private JButton modifica;
     private JButton nuovoFilm;
@@ -109,6 +110,7 @@ public class CatalogoView extends JPanel {
         this.esportaCSV = new Bottone("Esporta CSV", Bottone.Stile.SECONDARIO);
         this.elimina = new Bottone("Elimina", Bottone.Stile.ELIMINAZIONE);
         this.copie = new Bottone("Copie", Bottone.Stile.SECONDARIO);
+        this.registi = new Bottone("Registi", Bottone.Stile.SECONDARIO);
         this.modifica = new Bottone("Modifica", Bottone.Stile.SECONDARIO);
         this.nuovoFilm = new Bottone("Nuovo film", Bottone.Stile.PRIMARIO);
 
@@ -120,6 +122,7 @@ public class CatalogoView extends JPanel {
 
         this.pannelloCineasta = new JPanel();
         this.pannelloCineasta.add(this.esportaCSV);
+        this.pannelloCineasta.add(this.registi);
         this.pannelloCineasta.add(this.elimina);
         this.pannelloCineasta.add(this.copie);
         this.pannelloCineasta.add(this.modifica);
@@ -127,10 +130,10 @@ public class CatalogoView extends JPanel {
 
         JPanel bottoniPanel = new JPanel();
         bottoniPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
-        bottoniPanel.add(this.mostraSchedaFilm);
         bottoniPanel.add(this.pannelloOspite);
         bottoniPanel.add(this.pannelloSocio);
         bottoniPanel.add(this.pannelloCineasta);
+        bottoniPanel.add(this.mostraSchedaFilm);
 
         this.tabellaCatalogo.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         this.tabellaCatalogo.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
@@ -140,7 +143,7 @@ public class CatalogoView extends JPanel {
             }
         });
         bottoniPerFilmSelezionato(false);
-        mostraPulsantiOspite();
+        mostraPulsantiCineasta();
         panel.add(bottoniPanel,BorderLayout.EAST);
         panel.setBorder(new CompoundBorder(
                 BorderFactory.createMatteBorder(3, 0, 0, 0, ColoriApp.SFONDO),
