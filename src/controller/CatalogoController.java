@@ -1,11 +1,11 @@
 package controller;
 
-import dao.CopiaDAO;
-import dao.FilmDAO;
-import dao.RegistaDAO;
+import dao.*;
 import model.*;
+import util.Config;
 import util.DAOFactory;
 import util.RandomCodiceGenerator;
+import util.Sessione;
 import view.CatalogoView;
 import view.Dialog.*;
 import view.FinestraPrincipaleView;
@@ -25,6 +25,8 @@ public class CatalogoController {
     private FilmDAO filmDAO;
     private CopiaDAO copiaDAO;
     private RegistaDAO registaDAO;
+    private PrestitoDAO prestitoDAO;
+    private SocioDAO socioDAO;
 
     public CatalogoController(Controller controller, FinestraPrincipaleView finestraPrincipaleView, CatalogoView catalogoView){
         this.controller = controller;
@@ -33,6 +35,8 @@ public class CatalogoController {
         this.filmDAO = DAOFactory.getInstance().getFilmDAO();
         this.copiaDAO = DAOFactory.getInstance().getCopiaDAO();
         this.registaDAO = DAOFactory.getInstance().getRegistaDAO();
+        this.prestitoDAO = DAOFactory.getInstance().getPrestitoDAO();
+        this.socioDAO = DAOFactory.getInstance().getSocioDAO();
         this.aggiornaTabella();
         this.catalogoView.addMostraSchedaListener(new ActionListener() {
             @Override
@@ -64,6 +68,68 @@ public class CatalogoController {
                 mostraCopieDialog();
             }
         });
+        this.catalogoView.addRichiediPrestitoListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                mostraRichiediPrestitoDialog();
+            }
+        });
+    }
+
+    private void mostraRichiediPrestitoDialog(){
+        int riga = this.catalogoView.getTabella().getSelectedRow();
+        if (riga<0) return;
+        Film film = this.catalogoView.getTabellaModel().getFilmPerRiga(riga);
+        RichiediPrestitoDialog dialog = new RichiediPrestitoDialog(this.finestraPrincipaleView);
+        dialog.addRichiediPrestitoButtonListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                richiediPrestito(dialog,film);
+            }
+        });
+        dialog.setVisible(true);
+    }
+
+    private void richiediPrestito(RichiediPrestitoDialog dialog, Film film){
+        Supporto supporto = dialog.getScelta();
+        if (supporto==null) return;
+        List<Copia> copiePrenotabili = new ArrayList<>();
+        LocalDate dataFinePrestitoVicino = LocalDate.MAX;
+        for (Copia copia : copiaDAO.findByFilm(film)) {
+            if (copia.getStato().equals(StatoCopia.DISPONIBILE)&&!copia.isEliminato()) {
+                if (copia.getSupporto().equals(supporto)) {
+                    copiePrenotabili.add(copia);
+                }
+            }
+        }
+        List<StatoPrestito> stati = new ArrayList<>();
+        stati.add(StatoPrestito.IN_CORSO);
+        for (Prestito p : prestitoDAO.findPrestitiPerFilmByStato(film,stati)){
+            if (p.getDataScadenza().isBefore(dataFinePrestitoVicino)&&!p.getDataScadenza().isBefore(LocalDate.now())){
+                dataFinePrestitoVicino = p.getDataScadenza();
+            }
+        }
+        String data = dataFinePrestitoVicino!=LocalDate.MAX ? "Dovrebbe tornare disponibile il "+dataFinePrestitoVicino.toString() : "Non è possibile determinare quando tornerà disponibile";
+        if (copiePrenotabili.isEmpty()){
+            JOptionPane.showMessageDialog(dialog,data,"Nessuna copia "+supporto.toString()+" disponibile",JOptionPane.ERROR_MESSAGE);
+        }else{
+            Socio socio = socioDAO.findById(Sessione.getInstance().getUtente().getTessera());
+            List<StatoPrestito> prestitiAttivi = new ArrayList<>();
+            prestitiAttivi.add(StatoPrestito.IN_CORSO);
+            if (prestitoDAO.findPrestitiPerSocioByStato(socio,prestitiAttivi).size()>Integer.parseInt(Config.get("maxPrestiti"))){
+                JOptionPane.showMessageDialog(dialog,"Non puoi richiedere un nuovo prestito fino alla restituzione di uno in corso","Numero massimo di prestiti raggiunti",JOptionPane.ERROR_MESSAGE);
+            }else if (!socio.isAttivo()){
+                JOptionPane.showMessageDialog(dialog,"In questo stato non puoi richiedere alcun prestito","Account disattivato",JOptionPane.ERROR_MESSAGE);
+            }else{
+                Copia copia = copiePrenotabili.get(0);
+                prestitoDAO.insert(new Prestito(RandomCodiceGenerator.creaCodice("P"),copia,socio,StatoPrestito.RICHIESTO,LocalDate.now(),null,null,null,false ));
+                copiaDAO.update(new Copia(copia.getCodiceInventario(),copia.getFilm(),copia.getSupporto(),StatoCopia.PRENOTATA,false));
+                aggiornaTabella();
+                JOptionPane.showMessageDialog(dialog,"Attendi che un cineasta accetti la tua richiesta (vedi sezione Prestiti)","Richiesta effettuata con successo",JOptionPane.INFORMATION_MESSAGE);
+            }
+
+        }
+        dialog.dispose();
     }
 
     private void mostraCopieDialog(){
@@ -133,6 +199,7 @@ public class CatalogoController {
         int riga = dialog.getCopieTable().getSelectedRow();
         if (riga<0) return;
         Copia copia = dialog.getCopieTableModel().getCopiaPerRiga(riga);
+        if (copia.getStato()!=StatoCopia.DISPONIBILE&&copia.getStato()!=StatoCopia.DANNEGGIATA) return;
         StatoCopia stato = copia.getStato().equals(StatoCopia.DISPONIBILE) ? StatoCopia.DANNEGGIATA : StatoCopia.DISPONIBILE;
         copiaDAO.update(new Copia(copia.getCodiceInventario(),copia.getFilm(),copia.getSupporto(),stato,false));
         this.aggiornaTabellaCopie(dialog,copia.getFilm());

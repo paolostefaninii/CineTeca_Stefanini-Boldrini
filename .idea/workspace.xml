@@ -4,16 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a46990be-f17c-46d2-b4ca-256c2002dd19" name="Changes" comment="Implementato elimina film">
-      <change afterPath="$PROJECT_DIR$/src/view/Dialog/CreaCopiaDialog.java" afterDir="false" />
+    <list default="true" id="a46990be-f17c-46d2-b4ca-256c2002dd19" name="Changes" comment="Implementata funzionalità gestione copie">
+      <change afterPath="$PROJECT_DIR$/src/view/Dialog/RichiediPrestitoDialog.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/config/config.properties" beforeDir="false" afterPath="$PROJECT_DIR$/config/config.properties" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/controller/CatalogoController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/controller/CatalogoController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/dao/CopiaDAOFile.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/dao/CopiaDAOFile.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/view/Dialog/CopiaDialog.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/view/Dialog/CopieDialog.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/view/Dialog/CopieDialog.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/view/TableModel/CopieTableModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/view/TableModel/CopieTableModel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/view/components/Bottone.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/view/components/Bottone.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -33,61 +28,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.004456159086139894" />
-      <entry key="MS500" value="0.3754128253725067" />
-      <entry key="S2" value="1.4051273721473965" />
-      <entry key="S5" value="2.148190534822804" />
-      <entry key="S10" value="2.5252896931598765" />
-      <entry key="S30" value="3.0637812809700034" />
-      <entry key="S60" value="4.400100131238955" />
-      <entry key="M2" value="7.499602318782036" />
-      <entry key="M5" value="23.158583149016813" />
-      <entry key="M10" value="69.13143187667791" />
-      <entry key="M15" value="122.69805813109495" />
-      <entry key="M30" value="283.21780925660397" />
-      <entry key="H1" value="574.6202216722212" />
-      <entry key="H2" value="1084.473999594631" />
-      <entry key="H4" value="1934.950694489952" />
-      <entry key="D1" value="5178.0025842973755" />
-      <entry key="W1" value="6788.45090477321" />
-    </decayedCancelled>
-    <decayedSelected>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0000000603390296" />
-      <entry key="S10" value="1.0004185354451267" />
-      <entry key="S30" value="1.2333295614713573" />
-      <entry key="S60" value="2.4422677790431315" />
-      <entry key="M2" value="5.318657690231908" />
-      <entry key="M5" value="18.434084343223493" />
-      <entry key="M10" value="55.01862358555411" />
-      <entry key="M15" value="95.26909886928146" />
-      <entry key="M30" value="205.239155922522" />
-      <entry key="H1" value="393.99077975763544" />
-      <entry key="H2" value="721.2554307676468" />
-      <entry key="H4" value="1248.6568084103158" />
-      <entry key="D1" value="3177.7124897739163" />
-      <entry key="W1" value="4111.091637276375" />
+      <entry key="S2" value="1.0000000017373392" />
+      <entry key="S5" value="1.000317287891554" />
+      <entry key="S10" value="1.0196988806800218" />
+      <entry key="S30" value="1.39384679770781" />
+      <entry key="S60" value="2.016415356758045" />
+      <entry key="M2" value="3.436468790727219" />
+      <entry key="M5" value="14.773202987145556" />
+      <entry key="M10" value="46.09874915022599" />
+      <entry key="M15" value="79.03967568743225" />
+      <entry key="M30" value="184.4135251614521" />
+      <entry key="H1" value="427.91748545206485" />
+      <entry key="H2" value="924.6128371951371" />
+      <entry key="H4" value="1799.5730635784928" />
+      <entry key="D1" value="5250.8840071539435" />
+      <entry key="W1" value="7010.615462063088" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.2217805463777243E-181" />
+      <entry key="MS500" value="6.584439087273107E-37" />
+      <entry key="S2" value="1.2256824571741302E-9" />
+      <entry key="S5" value="5.021491291749718E-4" />
+      <entry key="S10" value="0.04507941943615901" />
+      <entry key="S30" value="1.155874467472421" />
+      <entry key="S60" value="3.045637352392308" />
+      <entry key="M2" value="6.034474364712247" />
+      <entry key="M5" value="18.13166371651777" />
+      <entry key="M10" value="45.96322056438243" />
+      <entry key="M15" value="73.22130648013542" />
+      <entry key="M30" value="153.18246961493517" />
+      <entry key="H1" value="321.4908486856083" />
+      <entry key="H2" value="648.9842826605181" />
+      <entry key="H4" value="1201.0426940605353" />
+      <entry key="D1" value="3271.3695079369772" />
+      <entry key="W1" value="4296.940781178214" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.004828669279635083" />
-      <entry key="MS500" value="0.4995193262075415" />
-      <entry key="S2" value="1.7765780745046096" />
-      <entry key="S5" value="2.761454575210858" />
-      <entry key="S10" value="3.2968795286537524" />
-      <entry key="S30" value="4.2002578318770265" />
-      <entry key="S60" value="6.756691975650594" />
-      <entry key="M2" value="12.727227152731555" />
-      <entry key="M5" value="41.48099067130498" />
-      <entry key="M10" value="124.0027385521182" />
-      <entry key="M15" value="217.80274763522465" />
-      <entry key="M30" value="488.28267278161843" />
-      <entry key="H1" value="968.4437529697249" />
-      <entry key="H2" value="1805.5766480592204" />
-      <entry key="H4" value="3183.474807969271" />
-      <entry key="D1" value="8355.657776635828" />
-      <entry key="W1" value="10899.531903224319" />
+      <entry key="MS100" value="0.8122523963562355" />
+      <entry key="MS500" value="0.9592641193252643" />
+      <entry key="S2" value="0.9896566583125646" />
+      <entry key="S5" value="0.9965107797471372" />
+      <entry key="S10" value="1.0560723655934077" />
+      <entry key="S30" value="2.4982082038767954" />
+      <entry key="S60" value="4.997728374595011" />
+      <entry key="M2" value="9.406061980480235" />
+      <entry key="M5" value="32.81277627738459" />
+      <entry key="M10" value="91.93343676682275" />
+      <entry key="M15" value="152.12171089736287" />
+      <entry key="M30" value="337.4521175560932" />
+      <entry key="H1" value="749.2625526211648" />
+      <entry key="H2" value="1573.4541841481694" />
+      <entry key="H4" value="3000.485254420694" />
+      <entry key="D1" value="8522.194086618503" />
+      <entry key="W1" value="11307.545062114712" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -108,7 +103,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Application.FinestraPrincipaleView.executor": "Run",
-    "Application.Main.executor": "Run",
+    "Application.Main.executor": "Debug",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
@@ -168,6 +163,7 @@
     <MESSAGE value="Create funzionalità nuovo film e nuovo regista" />
     <MESSAGE value="Creato mostra scheda film" />
     <MESSAGE value="Implementato elimina film" />
-    <option name="LAST_COMMIT_MESSAGE" value="Implementato elimina film" />
+    <MESSAGE value="Implementata funzionalità gestione copie" />
+    <option name="LAST_COMMIT_MESSAGE" value="Implementata funzionalità gestione copie" />
   </component>
 </project>
