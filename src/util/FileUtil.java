@@ -13,18 +13,27 @@ public class FileUtil {
 
     private FileUtil(){}
 
-    public static List<String> leggi(String filePath){
+    public static List<String> leggi(String filePath) {
         List<String> list = new ArrayList<>();
         File file = new File(filePath);
-        try (BufferedReader bufferedReader = new BufferedReader(new FileReader(file, StandardCharsets.UTF_8))){
-
-            String riga = "";
-            while ((riga = bufferedReader.readLine()) != null){
-                list.add(riga);
+        try {
+            if (!file.exists()) {
+                file.createNewFile();
             }
-        }catch (IOException e){
+
+            try (BufferedReader bufferedReader = new BufferedReader(
+                    new FileReader(file, StandardCharsets.UTF_8))) {
+
+                String riga;
+                while ((riga = bufferedReader.readLine()) != null) {
+                    list.add(riga);
+                }
+            }
+
+        } catch (IOException e) {
             e.printStackTrace();
         }
+
         return list;
     }
 

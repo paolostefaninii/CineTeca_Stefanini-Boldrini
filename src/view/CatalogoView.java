@@ -195,4 +195,8 @@ public class CatalogoView extends JPanel {
         return this.tabellaCatalogo;
     }
 
+    public IntestazioneView getIntestazioneView(){
+        return this.intestazioneView;
+    }
+
 }

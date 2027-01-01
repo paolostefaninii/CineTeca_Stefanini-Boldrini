@@ -48,6 +48,59 @@ public class CatalogoController {
                 mostraCreaFilmDialog();
             }
         });
+        this.catalogoView.addModificaListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                mostraModificaFilmDialog();
+            }
+        });
+        this.catalogoView.addEliminaListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                eliminaFilm();
+            }
+        });
+    }
+
+    private void eliminaFilm(){
+        int riga = this.catalogoView.getTabella().getSelectedRow();
+        if (riga<0) return;
+        Film film = this.catalogoView.getTabellaModel().getFilmPerRiga(riga);
+
+        int risposta = JOptionPane.showConfirmDialog(finestraPrincipaleView,"Vuoi davvero eliminare il film "+film.getTitolo()+"?");
+
+        if (risposta==JOptionPane.YES_OPTION ){
+            filmDAO.delete(film.getCodice());
+            copiaDAO.deleteByFilm(film);
+            aggiornaTabella();
+        }
+    }
+
+    private void mostraModificaFilmDialog(){
+        int riga = this.catalogoView.getTabella().getSelectedRow();
+        if (riga<0) return;
+        Film film = catalogoView.getTabellaModel().getFilmPerRiga(riga);
+
+        CreaFilmDialog dialog = new CreaFilmDialog(this.finestraPrincipaleView);
+        dialog.setRegistaBoxValue(this.registaDAO.findAll());
+        dialog.setFilm(film);
+
+        dialog.addSalvaButtonListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                salvaFilm(dialog,film);
+            }
+        });
+        dialog.addNuovoRegistaButtonListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                mostraCreaRegistaDialog(dialog);
+                dialog.setRegistaBoxValue(registaDAO.findAll());
+            }
+        });
+
+        dialog.setVisible(true);
+        aggiornaTabella();
     }
 
     private void mostraSchedaFilm(){
@@ -90,7 +143,7 @@ public class CatalogoController {
         creaFilmDialog.addSalvaButtonListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                creaFilm(creaFilmDialog);
+                salvaFilm(creaFilmDialog,null);
             }
         });
         creaFilmDialog.setRegistaBoxValue(registaDAO.findAll());
@@ -105,7 +158,7 @@ public class CatalogoController {
         aggiornaTabella();
     }
 
-    private void creaFilm(CreaFilmDialog creaFilmDialog) {
+    private void salvaFilm(CreaFilmDialog creaFilmDialog, Film film) {
         String titolo = creaFilmDialog.getTitolo().trim();
         Regista regista = creaFilmDialog.getRegista();
         String anno = creaFilmDialog.getAnno().trim();
@@ -145,8 +198,13 @@ public class CatalogoController {
             return;
         }
 
-        this.filmDAO.insert(new Film(RandomCodiceGenerator.creaCodice("F"), titolo, annoNumero, durataNumero,
-                genere, regista, trama, classificazionePerEta, false));
+        if (film==null){
+            this.filmDAO.insert(new Film(RandomCodiceGenerator.creaCodice("F"), titolo, annoNumero, durataNumero,
+                    genere, regista, trama, classificazionePerEta, false));
+        }else{
+            this.filmDAO.update(new Film(film.getCodice(),titolo,annoNumero,durataNumero,genere,regista,trama,classificazionePerEta,false));
+        }
+
         creaFilmDialog.dispose();
     }
 

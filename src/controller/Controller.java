@@ -52,6 +52,10 @@ public class Controller {
             this.finestraPrincipaleView.getNavbar().mostraAmministratore();
         }
 
+        if (utente!=null){
+            this.catalogoView.getIntestazioneView().setNomeAccount(utente.getUsername(),utente.getRuolo().toString());
+        }
+
     }
 
 

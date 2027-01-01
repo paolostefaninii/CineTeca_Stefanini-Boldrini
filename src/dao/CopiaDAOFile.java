@@ -74,6 +74,22 @@ public class CopiaDAOFile implements CopiaDAO {
     }
 
     @Override
+    public void deleteByFilm(Film film){
+        if (film==null) return;
+        List<String> righe = FileUtil.leggi(this.filePath);
+        for (int i=0;i<righe.size();i++){
+            String[] campi = righe.get(i).split(Config.get("regex"),-1);
+            if (campi[1].equals(film.getCodice())){
+                Copia tmp = this.creaOggetto(righe.get(i));
+                tmp.setEliminato(true);
+                righe.set(i,this.creaRiga(tmp));
+                FileUtil.scrivi(this.filePath,righe);
+                return;
+            }
+        }
+    }
+
+    @Override
     public Copia findById(String key) {
         if (key==null) return null;
         List<String> righe = FileUtil.leggi(this.filePath);

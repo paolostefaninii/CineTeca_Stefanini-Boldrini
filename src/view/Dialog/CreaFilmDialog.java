@@ -1,6 +1,7 @@
 package view.Dialog;
 
 import model.ClassificazionePerEta;
+import model.Film;
 import model.Genere;
 import model.Regista;
 import view.ColoriApp;
@@ -17,13 +18,14 @@ import java.util.List;
 
 public class CreaFilmDialog extends JDialog {
 
-    JTextField titoloFilmField;
-    JComboBox registaBox;
-    JTextField annoField;
-    JTextField durataField;
-    JComboBox genereBox;
-    JComboBox etaMinima;
-    JTextArea tramaArea;
+    private JLabel titoloFilm;
+    private JTextField titoloFilmField;
+    private JComboBox registaBox;
+    private JTextField annoField;
+    private JTextField durataField;
+    private JComboBox genereBox;
+    private JComboBox etaMinima;
+    private JTextArea tramaArea;
 
     JButton nuovoRegistaButton;
     JButton annullaButton;
@@ -43,28 +45,28 @@ public class CreaFilmDialog extends JDialog {
     private JPanel creaCentro() {
         JPanel pannello = new JPanel(new GridLayout(7, 1, 5, 8));
 
-        JLabel titolo = new JLabel("Crea Film");
-        titolo.setFont(titolo.getFont().deriveFont(Font.BOLD, 25f));
-        pannello.add(titolo);
+        this.titoloFilm = new JLabel("Crea Film");
+        this.titoloFilm.setFont(this.titoloFilm.getFont().deriveFont(Font.BOLD,25f));
+        pannello.add(titoloFilm);
 
-        titoloFilmField = new JTextField(20);
-        registaBox = new JComboBox<>();
-        nuovoRegistaButton = new Bottone("Nuovo...", Bottone.Stile.SECONDARIO);
-        annoField = new JTextField(20);
-        durataField = new JTextField(20);
-        genereBox = new JComboBox<>(Genere.values());
-        etaMinima = new JComboBox<>(ClassificazionePerEta.values());
+        this.titoloFilmField = new JTextField(20);
+        this.registaBox = new JComboBox<>();
+        this.nuovoRegistaButton = new Bottone("Nuovo...", Bottone.Stile.SECONDARIO);
+        this.annoField = new JTextField(20);
+        this.durataField = new JTextField(20);
+        this.genereBox = new JComboBox<>(Genere.values());
+        this.etaMinima = new JComboBox<>(ClassificazionePerEta.values());
 
         JPanel registaPanel = new JPanel(new BorderLayout(5, 0));
         registaPanel.add(registaBox, BorderLayout.CENTER);
         registaPanel.add(nuovoRegistaButton, BorderLayout.EAST);
 
-        pannello.add(new Campo("Titolo:", titoloFilmField));
+        pannello.add(new Campo("Titolo:", this.titoloFilmField));
         pannello.add(new Campo("Regista:", registaPanel));
-        pannello.add(new Campo("Anno:", annoField));
-        pannello.add(new Campo("Durata (min):", durataField));
-        pannello.add(new Campo("Genere:", genereBox));
-        pannello.add(new Campo("Età minima:", etaMinima));
+        pannello.add(new Campo("Anno:", this.annoField));
+        pannello.add(new Campo("Durata (min):", this.durataField));
+        pannello.add(new Campo("Genere:", this.genereBox));
+        pannello.add(new Campo("Età minima:", this.etaMinima));
 
         tramaArea = new JTextArea(4, 20);
         tramaArea.setLineWrap(true);
@@ -98,6 +100,19 @@ public class CreaFilmDialog extends JDialog {
                 BorderFactory.createMatteBorder(3, 0, 0, 0, ColoriApp.SFONDO),
                 BorderFactory.createEmptyBorder(10, 20, 10, 15)));
         return panel;
+    }
+
+    public void setFilm(Film film){
+        this.titoloFilm.setText(film.getTitolo());
+        this.salvaButton.setText("Salva");
+        this.titoloFilmField.setText(film.getTitolo());
+        this.titoloFilmField.setText(film.getTitolo());
+        this.registaBox.setSelectedItem(film.getRegista());
+        this.annoField.setText(film.getAnno().toString());
+        this.durataField.setText(film.getDurata().toString());
+        this.genereBox.setSelectedItem(film.getGenere());
+        this.etaMinima.setSelectedItem(film.getClassificazionePerEta());
+        this.tramaArea.setText(film.getTrama());
     }
 
     public void setRegistaBoxValue(List<Regista> registi){
