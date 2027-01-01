@@ -20,6 +20,7 @@ public class Bottone extends JButton {
                 break;
             case Stile.SECONDARIO:
                 this.setBackground(Color.WHITE);
+                this.setForeground(Color.BLACK);
                 break;
             case Stile.ELIMINAZIONE:
                 this.setBackground(Color.WHITE);

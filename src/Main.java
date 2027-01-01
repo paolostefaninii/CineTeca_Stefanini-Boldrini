@@ -1,6 +1,5 @@
 import controller.Controller;
 import com.formdev.flatlaf.themes.FlatMacLightLaf;
-import view.Dialog.RegistaDialog;
 
 import javax.swing.*;
 

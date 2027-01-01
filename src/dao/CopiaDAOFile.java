@@ -83,10 +83,11 @@ public class CopiaDAOFile implements CopiaDAO {
                 Copia tmp = this.creaOggetto(righe.get(i));
                 tmp.setEliminato(true);
                 righe.set(i,this.creaRiga(tmp));
-                FileUtil.scrivi(this.filePath,righe);
-                return;
+
             }
         }
+        FileUtil.scrivi(this.filePath,righe);
+
     }
 
     @Override

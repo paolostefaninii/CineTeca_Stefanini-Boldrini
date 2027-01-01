@@ -7,9 +7,7 @@ import model.*;
 import util.DAOFactory;
 import util.RandomCodiceGenerator;
 import view.CatalogoView;
-import view.Dialog.CreaFilmDialog;
-import view.Dialog.RegistaDialog;
-import view.Dialog.SchedaFilmDialog;
+import view.Dialog.*;
 import view.FinestraPrincipaleView;
 
 import javax.swing.*;
@@ -60,6 +58,96 @@ public class CatalogoController {
                 eliminaFilm();
             }
         });
+        this.catalogoView.addCopieListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                mostraCopieDialog();
+            }
+        });
+    }
+
+    private void mostraCopieDialog(){
+        int riga = this.catalogoView.getTabella().getSelectedRow();
+        if (riga<0) return;
+        Film film = this.catalogoView.getTabellaModel().getFilmPerRiga(riga);
+        CopieDialog copieDialog = new CopieDialog(finestraPrincipaleView,film);
+        this.aggiornaTabellaCopie(copieDialog,film);
+
+        copieDialog.addSegnaDannegiataButtonListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                cambiaStatoCopia(copieDialog);
+            }
+        });
+
+        copieDialog.addEliminaCopiaButtonListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                eliminaCopia(copieDialog);
+            }
+        });
+
+        copieDialog.addAggiungiCopiaButtonListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                mostraAggiungiCopiaDialog(copieDialog,film);
+                aggiornaTabellaCopie(copieDialog,film);
+            }
+        });
+
+        copieDialog.setVisible(true);
+    }
+
+    private void mostraAggiungiCopiaDialog(CopieDialog copieDialog,Film film){
+        CreaCopiaDialog aggiungiCopiaDialog = new CreaCopiaDialog(copieDialog);
+        aggiungiCopiaDialog.addAggiungiButtonListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                aggiungiCopia(aggiungiCopiaDialog,film);
+            }
+        });
+        aggiungiCopiaDialog.setVisible(true);
+    }
+
+    private void aggiungiCopia(CreaCopiaDialog dialog,Film film){
+        Supporto supporto = dialog.getScelta();
+        if (supporto==null||film==null) return;
+        copiaDAO.insert(new Copia(RandomCodiceGenerator.creaCodice("C"),film,supporto,StatoCopia.DISPONIBILE,false));
+        this.aggiornaTabella();
+        dialog.dispose();
+    }
+
+    private void eliminaCopia(CopieDialog dialog){
+        int riga = dialog.getCopieTable().getSelectedRow();
+        if (riga<0) return;
+        Copia copia = dialog.getCopieTableModel().getCopiaPerRiga(riga);
+        int risposta = JOptionPane.showConfirmDialog(dialog,"Sei sicuro di voler eliminare la copia "+copia.getCodiceInventario()+"?");
+        if (risposta==JOptionPane.YES_OPTION){
+            copiaDAO.update(new Copia(copia.getCodiceInventario(),copia.getFilm(),copia.getSupporto(),copia.getStato(),true));
+            this.aggiornaTabellaCopie(dialog,copia.getFilm());
+            this.aggiornaTabella();
+        }
+    }
+
+    private void cambiaStatoCopia(CopieDialog dialog){
+        int riga = dialog.getCopieTable().getSelectedRow();
+        if (riga<0) return;
+        Copia copia = dialog.getCopieTableModel().getCopiaPerRiga(riga);
+        StatoCopia stato = copia.getStato().equals(StatoCopia.DISPONIBILE) ? StatoCopia.DANNEGGIATA : StatoCopia.DISPONIBILE;
+        copiaDAO.update(new Copia(copia.getCodiceInventario(),copia.getFilm(),copia.getSupporto(),stato,false));
+        this.aggiornaTabellaCopie(dialog,copia.getFilm());
+        this.aggiornaTabella();
+    }
+
+    private void aggiornaTabellaCopie(CopieDialog dialog,Film film) {
+        List<Copia> visibili = new ArrayList<>();
+        for (Copia c : copiaDAO.findAll()) {
+            if (!c.isEliminato() &&
+                    c.getFilm().equals(film)) {
+                visibili.add(c);
+            }
+        }
+        dialog.getCopieTableModel().setRighe(visibili);
     }
 
     private void eliminaFilm(){
@@ -122,13 +210,15 @@ public class CatalogoController {
 
             int contaDvd = 0, contaBluray = 0, contaUhd4k = 0;
             for (Copia copia : copiaDAO.findByFilm(film)) {
-                switch (copia.getSupporto()) {
-                    case DVD -> contaDvd++;
-                    case BLU_RAY -> contaBluray++;
-                    case UDH_4K -> contaUhd4k++;
+                if (copia.getStato().equals(StatoCopia.DISPONIBILE)&&!copia.isEliminato()){
+                        switch (copia.getSupporto()){
+                            case DVD -> contaDvd++;
+                            case BLU_RAY -> contaBluray++;
+                            case UDH_4K -> contaUhd4k++;
+                        }
                 }
-            }
 
+            }
             visibili.add(film);
             dvd.add(contaDvd);
             bluray.add(contaBluray);
